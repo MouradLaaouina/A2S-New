@@ -1,832 +1,466 @@
 <!DOCTYPE html>
 <html lang="fr" data-theme="light" data-theme-tz="Africa/Casablanca">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <!-- Métadonnées SEO -->
-    <meta name="description" content="Alliance Synergie Santé (A2S) – société marocaine spécialisée dans des solutions dermo-cosmétiques innovantes, basée à Casablanca." />
-    <meta name="keywords" content="dermo-cosmétique, santé, beauté, Maroc, A2S, gynécologie, dermatologie, médecine esthétique, D-White, DCAP, Sensilis, Cumlaude Lab, Castéra, Buccotherm, Babé, Florame" />
-    <meta name="author" content="Alliance Synergie Santé" />
-    <!-- Open Graph / Twitter -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://a2s.co.ma" />
-    <meta property="og:title" content="Alliance Synergie Santé – Solutions Dermo-Cosmétiques" />
-    <meta property="og:description" content="A2S propose au Maroc des solutions dermo-cosmétiques innovantes et durables pour les professionnels de la santé et de la beauté." />
-    <meta property="og:image" content="https://a2s.co.ma/logoa2s.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://a2s.co.ma" />
-    <meta name="twitter:title" content="Alliance Synergie Santé – Accueil" />
-    <meta name="twitter:description" content="Découvrez A2S, votre partenaire pour des solutions dermo-cosmétiques innovantes au Maroc." />
-    <meta name="twitter:image" content="https://a2s.co.ma/logoa2s.png" />
-    <title>Alliance Synergie Santé – Solutions dermo-cosmétiques</title>
-    <!-- Favicon / theme-color (sera mis à jour dynamiquement) -->
-    <link rel="icon" type="image/png" sizes="16x16" href="https://a2s.co.ma/logoa2s.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="https://a2s.co.ma/logoa2s.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://a2s.co.ma/logoa2s.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://a2s.co.ma/logoa2s.png" />
-    <link rel="shortcut icon" href="images/A2S Logo 1.png" type="image/png" />
-    <meta name="theme-color" content="#2f6b2f" />
-    <!-- Polices -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&family=Caveat:wght@400..700&display=swap" rel="stylesheet" />
-    <script src="js/theme.js" defer></script>
-    <!-- Données structurées -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Alliance Synergie Santé",
-        "alternateName": "A2S",
-        "url": "https://a2s.co.ma",
-        "logo": "https://a2s.co.ma/logoa2s.png",
-        "description": "Société marocaine spécialisée dans des solutions dermo-cosmétiques innovantes",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Casablanca",
-          "addressCountry": "MA"
-        },
-        "areaServed": "MA"
-      }
-    </script>
-    <!-- Harmonisation des en-têtes: appliquer le style Impact -->
-    <!-- ====== NOTRE IMPACT NATUREL - Styles ====== -->
-    <!-- ====== NOTRE UNIVERS – Styles scoppés ====== -->
-    <!-- ====== NOTRE ENGAGEMENT – Styles ====== -->
-    <!-- External Stylesheets -->
-    <link rel="stylesheet" href="css/styles.css">
-    <!-- External Scripts -->
-    <script src="js/main.js" defer></script>
-  </head>
-  <body>
-    <!-- ====== Barre de navigation (HTML + CSS + JS) ====== -->
-    <nav class="nav">
-      <div class="nav__bar">
-        <a href="accueil.html" class="brand">
-          <div class="brand__logo-wrap">
-            <img src="images/logo principal.png" alt="" class="brand__logo">
-          </div>
-          <span class="brand__name">ALLIANCE SYNERGIE SANTÉ</span>
-        </a>
-        <ul class="nav__menu">
-          <li class="nav__item">
-            <button class="nav__btn" aria-expanded="false">
-              <span>Entreprise</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="dropdown">
-              <a href="pages/mot-president.html">
-                <span class="dropdown-icon">👤</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Mot du président</div>
-                  <div class="dropdown-desc">Notre vision et engagement</div>
-                </div>
-              </a>
-              <a href="pages/historique.html">
-                <span class="dropdown-icon">🕘</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Historique</div>
-                  <div class="dropdown-desc">Notre parcours</div>
-                </div>
-              </a>
-              <a href="pages/organigrame.html">
-                <span class="dropdown-icon">🗂️</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Organigramme</div>
-                  <div class="dropdown-desc">Structure organisationnelle</div>
-                </div>
-              </a>
-              <a href="pages/chaine-de-valeurs.html">
-                <span class="dropdown-icon">🔗</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Chaîne de valeurs</div>
-                  <div class="dropdown-desc">Notre écosystème</div>
-                </div>
-              </a>
-            </div>
-          </li>
-          <li class="nav__item">
-            <button class="nav__btn" aria-expanded="false">
-              <span>Stratégie</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="dropdown">
-              <a href="pages/vision-afrique.html">
-                <span class="dropdown-icon">🌍</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Vision pour l'Afrique</div>
-                  <div class="dropdown-desc">Notre stratégie</div>
-                </div>
-              </a>
-            </div>
-          </li>
-          <li class="nav__item">
-            <button class="nav__btn" aria-expanded="false">
-              <span>Gammes</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="dropdown">
-              <a href="pages/marque-propre-A2S.html">
-                <span class="dropdown-icon">⭐</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Marque propre A2S</div>
-                  <div class="dropdown-desc">Nos créations</div>
-                </div>
-              </a>
-              <a href="pages/marque-partenaire.html">
-                <span class="dropdown-icon">🤝</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Marques partenaires</div>
-                  <div class="dropdown-desc">Nos partenaires</div>
-                </div>
-              </a>
-            </div>
-          </li>
-          <!-- NOUVEAU : Partenariats (avant Médias) -->
-          <li class="nav__item">
-            <button class="nav__btn" aria-expanded="false">
-              <span>Partenariats</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="dropdown">
-              <a href="pages/ambassadeur.html">
-                <span class="dropdown-icon">🏅</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Ambassadeur</div>
-                  <div class="dropdown-desc">Rejoindre le programme</div>
-                </div>
-              </a>
-              <a href="pages/espace-pro.html">
-                <span class="dropdown-icon">🧩</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Espace Pro</div>
-                  <div class="dropdown-desc">Ressources partenaires</div>
-                </div>
-              </a>
-            </div>
-          </li>
-          <!-- /NOUVEAU -->
-          <li class="nav__item">
-            <a href="pages/mediatheque.html" class="nav__link">Médiathèque</a>
-          </li>
-          <li class="nav__item">
-            <a href="pages/carrieres.html" class="nav__link">Carrières</a>
-          </li>
-          <li class="nav__item">
-            <a href="pages/contact.html" class="nav__link nav__link--cta">Contact</a>
-          </li>
-        </ul>
-        <div class="nav__tools">
-          <button id="burger" class="burger" aria-label="Menu" aria-expanded="false">
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-        </div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <!-- Métadonnées SEO -->
+  <meta name="description" content="Alliance Synergie Santé (A2S) – société marocaine spécialisée dans des solutions dermo-cosmétiques innovantes, basée à Casablanca." />
+  <meta name="keywords" content="dermo-cosmétique, santé, beauté, Maroc, A2S, gynécologie, dermatologie, médecine esthétique, D-White, DCAP, Sensilis, Cumlaude Lab, Castéra, Buccotherm, Babé, Florame" />
+  <meta name="author" content="Alliance Synergie Santé" />
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://a2s.co.ma" />
+  <meta property="og:title" content="Alliance Synergie Santé – Solutions Dermo-Cosmétiques" />
+  <meta property="og:description" content="A2S propose au Maroc des solutions dermo-cosmétiques innovantes et durables pour les professionnels de la santé et de la beauté." />
+  <meta property="og:image" content="https://a2s.co.ma/logoa2s.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://a2s.co.ma" />
+  <meta name="twitter:title" content="Alliance Synergie Santé – Accueil" />
+  <meta name="twitter:description" content="Découvrez A2S, votre partenaire pour des solutions dermo-cosmétiques innovantes au Maroc." />
+  <meta name="twitter:image" content="https://a2s.co.ma/logoa2s.png" />
+  <title>Alliance Synergie Santé – Solutions dermo-cosmétiques</title>
+  <!-- Favicon / theme-color (sera mis à jour dynamiquement) -->
+  <link rel="icon" type="image/png" sizes="16x16" href="https://a2s.co.ma/logoa2s.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://a2s.co.ma/logoa2s.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="https://a2s.co.ma/logoa2s.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://a2s.co.ma/logoa2s.png" />
+  <link rel="shortcut icon" href="images/A2S Logo 1.png" type="image/png" />
+  <meta name="theme-color" content="#2f6b2f" />
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700&family=Caveat:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/Accueil.css" />
+  <script src="../js/Accueil.js" defer></script>
+</head>
+<body>
+  <div id="navbar-container"></div>
+  <!-- ============================ HERO ============================ -->
+  <section class="hero" aria-label="Section de mise en avant">
+    <div class="hero__fx-aurora" aria-hidden="true"></div>
+    <div class="hero__fx-shine" aria-hidden="true"></div>
+    <div>
+      <div class="hero__brand">
+        <img src="images/A2S Logo 2.png" alt="Logo officiel" loading="lazy" />
+        <strong>ALLIANCE SYNERGIE SANTÉ</strong>
       </div>
-    </nav>
-    <!-- Mobile Panel -->
-    <div id="panel" class="panel" hidden>
-      <div>
-        <div class="panel__section" aria-expanded="false">
-          <button class="panel__trigger">
-            <span>Entreprise</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="panel__content">
-            <a href="pages/mot-president.html">
-              <span class="dropdown-icon">👤</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Mot du président</div>
-                <div class="dropdown-desc">Notre vision et engagement</div>
-              </div>
-            </a>
-            <a href="pages/historique.html">
-              <span class="dropdown-icon">🕘</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Historique</div>
-                <div class="dropdown-desc">Notre parcours</div>
-              </div>
-            </a>
-            <a href="pages/organigrame.html">
-              <span class="dropdown-icon">🗂️</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Organigramme</div>
-                <div class="dropdown-desc">Structure organisationnelle</div>
-              </div>
-            </a>
-            <a href="pages/chaine-de-valeurs.html">
-              <span class="dropdown-icon">🔗</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Chaîne de valeurs</div>
-                <div class="dropdown-desc">Notre écosystème</div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="panel__section" aria-expanded="false">
-          <button class="panel__trigger">
-            <span>Stratégie</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="panel__content">
-            <a href="pages/vision-afrique.html">
-              <span class="dropdown-icon">🌍</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Vision pour l'Afrique</div>
-                <div class="dropdown-desc">Notre stratégie</div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <div class="panel__section" aria-expanded="false">
-          <button class="panel__trigger">
-            <span>Gammes</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="panel__content">
-            <a href="pages/marque-propre-A2S.html">
-              <span class="dropdown-icon">⭐</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Marque propre A2S</div>
-                <div class="dropdown-desc">Nos créations</div>
-              </div>
-            </a>
-            <a href="pages/marque-partenaire.html">
-              <span class="dropdown-icon">🤝</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Marques partenaires</div>
-                <div class="dropdown-desc">Nos partenaires</div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <!-- NOUVEAU : Section Partenariats AVANT Médias -->
-        <div class="panel__section" aria-expanded="false">
-          <button class="panel__trigger">
-            <span>Partenariats</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </button>
-          <div class="panel__content">
-            <a href="pages/ambassadeur.html">
-              <span class="dropdown-icon">🏅</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Ambassadeur</div>
-                <div class="dropdown-desc">Rejoindre le programme</div>
-              </div>
-            </a>
-            <a href="pages/espace-pro.html">
-              <span class="dropdown-icon">🧩</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Espace Pro</div>
-                <div class="dropdown-desc">Ressources partenaires</div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <!-- /NOUVEAU -->
-        <a href="pages/mediatheque.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;">
-          <span>Médiathèque</span>
-        </a>
-        <a href="pages/carrieres.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;">
-          <span>Carrières</span>
-        </a>
-        <a href="pages/contact.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;background:var(--color-primary);color:white;border-color:var(--color-primary);">
-          <span>Contact</span>
-        </a>
+      <h1 class="hero__title">La beauté au rythme de la nature</h1>
+      <p class="hero__lead">Nous croyons qu'aimer sa peau, c'est aussi aimer la planète. Nos soins allient innovation, ingrédients naturels et éco-conception, pour sublimer votre beauté sans compromis.</p>
+    </div>
+    <!-- 3D Orbit Animation -->
+    <div class="orbit" aria-label="Gammes en orbite">
+      <div class="orbit__core" aria-hidden="true">
+        <img src="../images/A2S Logo 1.png" alt="" aria-hidden="true">
+      </div>
+      <!-- Inner orbit for D-WHITE and D-CAP -->
+      <div class="orbit__ring orbit__ring--inner" aria-hidden="true">
+        <span class="chip chip--main chip--dwhite">
+          <img src="images/1.png" alt="" aria-hidden="true">D-WHITE </span>
+        <span class="chip chip--main chip--dcap">
+          <img src="images/11.png" alt="" aria-hidden="true">D-CAP </span>
+      </div>
+      <!-- Outer orbit for other products -->
+      <div class="orbit__ring orbit__ring--outer" aria-hidden="true">
+        <span class="chip">
+          <img src="images/2.png" alt="" aria-hidden="true">BuccoTherm </span>
+        <span class="chip">
+          <img src="images/3.png" alt="" aria-hidden="true">Casmara </span>
+        <span class="chip">
+          <img src="images/4.png" alt="" aria-hidden="true">Cumlaude </span>
+        <span class="chip">
+          <img src="images/5.png" alt="" aria-hidden="true">Castera </span>
+        <span class="chip">
+          <img src="images/6.png" alt="" aria-hidden="true">Florame </span>
+        <span class="chip">
+          <img src="images/7.png" alt="" aria-hidden="true">Elcea </span>
+        <span class="chip">
+          <img src="images/9.png" alt="" aria-hidden="true">Babé </span>
+        <span class="chip">
+          <img src="images/10.png" alt="" aria-hidden="true">Sensilis </span>
       </div>
     </div>
-    <!-- ============================ HERO ============================ -->
-    <section class="hero" aria-label="Section de mise en avant">
-      <div class="hero__fx-aurora" aria-hidden="true"></div>
-      <div class="hero__fx-shine" aria-hidden="true"></div>
-      <div>
-        <div class="hero__brand">
-          <img src="images/A2S Logo 2.png" alt="Logo officiel" loading="lazy" />
-          <strong>ALLIANCE SYNERGIE SANTÉ</strong>
+  </section>
+  <!-- ============================ CONTENU PRINCIPAL ============================ -->
+  <main class="container" id="contenu">
+    <!-- Section d'introduction -->
+    <section class="section">
+      <h2 class="section__title">Votre partenaire en dermo-cosmétique au Maroc</h2>
+      <p class="section__intro">Depuis 15 ans, A2S accompagne les professionnels de la santé et de la beauté avec des solutions certifiées, innovantes et respectueuses de l'environnement.</p>
+      <p class="section__intro">Nous sommes fiers de contribuer au bien-être de milliers de clients à travers tout le Maroc.</p>
+      <!-- ====== Notre Univers (bloc autonome & scoping safe) ====== -->
+      <div class="nu-vars" data-nu>
+        <!-- SECTION : Notre Univers -->
+        <section id="galerie" class="universe-section">
+          <!-- Titre + sous-titre -->
+          <div class="hero-title-container impact-header" data-impact-animate="fade-up">
+            <h1 class="hero-title impact-title" data-animate="fade-up">Notre Univers</h1>
+            <div class="hero-subtitle impact-subtitle" data-animate="fade-up" data-delay="100"> Découvrez l'excellence de la santé &amp; beauté </div>
+            <div class="green-divider"></div>
+          </div>
+          <!-- Grille des cartes -->
+          <div class="nu-grid">
+            <!-- Carte 1 -->
+            <article class="gallery-item" data-animate="fade-up" data-delay="0">
+              <div class="card-inner">
+                <div class="image-container">
+                  <div class="image-shimmer"></div>
+                  <img src="images/expertise.png" alt="L'expertise santé &amp; beauté" class="gallery-img" loading="lazy">
+                  <div class="image-overlay"></div>
+                </div>
+                <div class="gallery-overlay">
+                  <div class="overlay-content">
+                    <div class="icon-wrapper" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                      </svg>
+                    </div>
+                    <h3 class="gallery-title">L'expertise santé &amp; beauté</h3>
+                    <p class="gallery-excerpt">Diagnostic complet et accompagnement professionnel</p>
+                  </div>
+                </div>
+                <div class="ripple-container" aria-hidden="true"></div>
+              </div>
+              <div class="card-description" data-lightbox-text="Alliance Synergie Santé est spécialisée dans les soins de la peau avec une démarche complète : diagnostic capillaire, diagnostic de teinte, recommandations personnalisées et accompagnement des professionnels (dermatologues, médecins esthétiques). Toute la chaîne, de la conception à la livraison en pharmacie, est gérée en interne pour garantir l'innovation et la qualité à chaque étape."></div>
+            </article>
+            <!-- Carte 2 -->
+            <article class="gallery-item" data-animate="fade-up" data-delay="100">
+              <div class="card-inner">
+                <div class="image-container">
+                  <div class="image-shimmer"></div>
+                  <img src="images/partenariat.png" alt="Nos marques partenaires innovantes" class="gallery-img" loading="lazy">
+                  <div class="image-overlay"></div>
+                </div>
+                <div class="gallery-overlay">
+                  <div class="overlay-content">
+                    <div class="icon-wrapper" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 6v6l4 2"></path>
+                      </svg>
+                    </div>
+                    <h3 class="gallery-title">Nos marques partenaires innovantes</h3>
+                    <p class="gallery-excerpt">Sélection d'experts reconnus pour leur efficacité</p>
+                  </div>
+                </div>
+                <div class="ripple-container" aria-hidden="true"></div>
+              </div>
+              <div class="card-description" data-lightbox-text="L'univers rassemble une sélection de marques expertes reconnues pour leur efficacité : soins dermo-cosmétiques, hygiène intime, solutions capillaires, produits bucco-dentaires et bien plus (BABÉ, Sensilis, Cumlaude, Dwhite, Florame, Onagrine, Elcéa, Casmara, BuccoTherm, Castera, DCAP, etc.). Chaque marque propose des gammes adaptées à des besoins précis, pour tous types de peaux et tous âges."></div>
+            </article>
+            <!-- Carte 3 -->
+            <article class="gallery-item" data-animate="fade-up" data-delay="200">
+              <div class="card-inner">
+                <div class="image-container">
+                  <div class="image-shimmer"></div>
+                  <img src="images/engagement.png" alt="L'éthique &amp; l'engagement responsable" class="gallery-img" loading="lazy">
+                  <div class="image-overlay"></div>
+                </div>
+                <div class="gallery-overlay">
+                  <div class="overlay-content">
+                    <div class="icon-wrapper" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                        <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                      </svg>
+                    </div>
+                    <h3 class="gallery-title">L'éthique &amp; l'engagement responsable</h3>
+                    <p class="gallery-excerpt">Respect de l'environnement et transparence totale</p>
+                  </div>
+                </div>
+                <div class="ripple-container" aria-hidden="true"></div>
+              </div>
+              <div class="card-description" data-lightbox-text="L'entreprise met en avant des valeurs fortes : respect de l'environnement, sécurité des formules, responsabilité sociale et inclusion. Une attention particulière est portée à la transparence, à l'origine des ingrédients et à l'accompagnement écologique tout au long du cycle de vie des produits."></div>
+            </article>
+            <!-- Carte 4 -->
+            <article class="gallery-item" data-animate="fade-up" data-delay="300">
+              <div class="card-inner">
+                <div class="image-container">
+                  <div class="image-shimmer"></div>
+                  <img src="images/experience.jpg" alt="Expériences &amp; conseils personnalisés" class="gallery-img" loading="lazy">
+                  <div class="image-overlay"></div>
+                </div>
+                <div class="gallery-overlay">
+                  <div class="overlay-content">
+                    <div class="icon-wrapper" aria-hidden="true">
+                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                      </svg>
+                    </div>
+                    <h3 class="gallery-title">Expériences &amp; conseils personnalisés</h3>
+                    <p class="gallery-excerpt">Accompagnement sur-mesure par nos experts</p>
+                  </div>
+                </div>
+                <div class="ripple-container" aria-hidden="true"></div>
+              </div>
+              <div class="card-description" data-lightbox-text="Chez Alliance Synergie Santé, le client bénéficie d'une expérience sur-mesure : diagnostic, conseils individualisés, suivi, espace d'informations et d'actualités, campagnes de prévention, événements de formation et interactivité avec une équipe d'experts en santé et beauté. Des supports et outils digitaux accompagnent et facilitent le parcours de soin ou d'achat."></div>
+            </article>
+          </div>
+        </section>
+        <!-- LIGHTBOX (nécessaire pour l'ouverture d'images) -->
+        <div id="nu-lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d'image" aria-hidden="true">
+          <div class="lightbox-backdrop"></div>
+          <div class="lightbox-content" role="document">
+            <button class="lightbox-close" aria-label="Fermer la visionneuse" type="button">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+            <div class="lightbox-image-container">
+              <img class="lightbox-img" src="" alt="Image agrandie">
+            </div>
+            <div class="lightbox-text-container">
+              <p class="lightbox-text" aria-live="polite"></p>
+              <span class="typing-cursor" aria-hidden="true">|</span>
+            </div>
+          </div>
         </div>
-        <h1 class="hero__title">La beauté au rythme de la nature</h1>
-        <p class="hero__lead">Nous croyons qu'aimer sa peau, c'est aussi aimer la planète. Nos soins allient innovation, ingrédients naturels et éco-conception, pour sublimer votre beauté sans compromis.</p>
       </div>
-      <!-- 3D Orbit Animation -->
-      <div class="orbit" aria-label="Gammes en orbite">
-        <div class="orbit__core" aria-hidden="true">
-          <img src="images/A2S Logo 1.png" alt="" aria-hidden="true">
+      <!-- ====== /Notre Univers ====== -->
+      <!-- ========================================           SECTION : NOTRE ENGAGEMENT - VERT & NOIR           ======================================== -->
+      <section id="engagement" class="engagement-section">
+        <!-- Section Header -->
+        <div class="engagement-header impact-header" data-engage-animate="fade-up" data-impact-animate="fade-up">
+          <h2 class="engagement-title impact-title">Notre Engagement</h2>
+          <p class="engagement-subtitle impact-subtitle">Excellence, Innovation &amp; Responsabilité au cœur de notre ADN</p>
+          <div class="green-divider"></div>
         </div>
-        <!-- Inner orbit for D-WHITE and D-CAP -->
-        <div class="orbit__ring orbit__ring--inner" aria-hidden="true">
-          <span class="chip chip--main chip--dwhite">
-            <img src="images/1.png" alt="" aria-hidden="true">D-WHITE </span>
-          <span class="chip chip--main chip--dcap">
-            <img src="images/11.png" alt="" aria-hidden="true">D-CAP </span>
+        <!-- Alternating Content Blocks -->
+        <div class="content-blocks">
+          <!-- Block 1: Excellence & Innovation -->
+          <article class="content-block block-left" data-engage-animate="slide-right" data-engage-delay="100">
+            <div class="content-text">
+              <h3 class="block-title" data-text-animate>Excellence &amp; Innovation</h3>
+              <div class="block-description" data-text-animate>
+                <p>Depuis plus de 15 ans, Alliance Synergie Santé repousse les limites de l'innovation en dermo-cosmétique. Notre laboratoire de R&amp;D développe des formules révolutionnaires, certifiées et testées dermatologiquement, pour offrir des solutions adaptées à tous les types de peau.</p>
+                <p>Chaque produit est le fruit d'années de recherche et d'une expertise scientifique pointue.</p>
+              </div>
+              <div class="block-badge">Innovation Continue</div>
+            </div>
+            <div class="content-image">
+              <div class="image-blob-mask">
+                <img src="images/Excellence-Innovation.png" alt="Excellence et Innovation" loading="lazy">
+              </div>
+            </div>
+          </article>
+          <!-- Block 2: Qualité Certifiée -->
+          <article class="content-block block-right" data-engage-animate="slide-left" data-engage-delay="200">
+            <div class="content-image">
+              <div class="image-blob-mask">
+                <img src="images/Qualite-Certifiee.png" alt="Qualité Certifiée" loading="lazy">
+              </div>
+            </div>
+            <div class="content-text">
+              <h3 class="block-title" data-text-animate>Qualité Certifiée</h3>
+              <div class="block-description" data-text-animate>
+                <p>Nos standards de qualité sont parmi les plus élevés de l'industrie. Certifications ISO, tests cliniques rigoureux, traçabilité complète des ingrédients : nous ne laissons rien au hasard.</p>
+                <p>De la conception à la distribution en para-pharmacie ou pharmacie, chaque étape est contrôlée pour garantir l'efficacité et la sécurité de nos produits.</p>
+              </div>
+              <div class="block-badge">Standards Élevés</div>
+            </div>
+          </article>
+          <!-- Block 3: Engagement Responsable -->
+          <article class="content-block block-left" data-engage-animate="slide-right" data-engage-delay="300">
+            <div class="content-text">
+              <h3 class="block-title" data-text-animate>Engagement Responsable</h3>
+              <div class="block-description" data-text-animate>
+                <p>La durabilité est au cœur de notre démarche. Ingrédients d'origine éthique, packaging éco-conçu, réduction de notre empreinte carbone : nous agissons concrètement pour préserver notre planète.</p>
+                <p>Notre engagement social se traduit également par des partenariats avec des associations et des programmes d'inclusion.</p>
+              </div>
+              <div class="block-badge">Développement Durable</div>
+            </div>
+            <div class="content-image">
+              <div class="image-blob-mask">
+                <img src="images/Engagement-Responsable.png" alt="Engagement Responsable" loading="lazy">
+              </div>
+            </div>
+          </article>
+          <!-- Block 4: Accompagnement Personnalisé -->
+          <article class="content-block block-right" data-engage-animate="slide-left" data-engage-delay="400">
+            <div class="content-image">
+              <div class="image-blob-mask">
+                <img src="images/Accompagnement-Personnalise.png" alt="Accompagnement Personnalisé" loading="lazy">
+              </div>
+            </div>
+            <div class="content-text">
+              <h3 class="block-title" data-text-animate>Accompagnement Personnalisé</h3>
+              <div class="block-description" data-text-animate>
+                <p>Chaque peau est unique. C'est pourquoi nous proposons un accompagnement sur-mesure : diagnostic personnalisé, conseils d'experts, suivi individuel et formations continues pour les professionnels de santé.</p>
+                <p>Notre équipe d'experts est à votre écoute pour créer des solutions adaptées à vos besoins spécifiques.</p>
+              </div>
+              <div class="block-badge">Suivi Personnalisé</div>
+            </div>
+          </article>
         </div>
-        <!-- Outer orbit for other products -->
-        <div class="orbit__ring orbit__ring--outer" aria-hidden="true">
-          <span class="chip">
-            <img src="images/2.png" alt="" aria-hidden="true">BuccoTherm </span>
-          <span class="chip">
-            <img src="images/3.png" alt="" aria-hidden="true">Casmara </span>
-          <span class="chip">
-            <img src="images/4.png" alt="" aria-hidden="true">Cumlaude </span>
-          <span class="chip">
-            <img src="images/5.png" alt="" aria-hidden="true">Castera </span>
-          <span class="chip">
-            <img src="images/6.png" alt="" aria-hidden="true">Florame </span>
-          <span class="chip">
-            <img src="images/7.png" alt="" aria-hidden="true">Elcea </span>
-          <span class="chip">
-            <img src="images/9.png" alt="" aria-hidden="true">Babé </span>
-          <span class="chip">
-            <img src="images/10.png" alt="" aria-hidden="true">Sensilis </span>
+      </section>
+      <!-- ========================================           SECTION : NOTRE IMPACT NATUREL - SIMPLIFIED VERSION           ======================================== -->
+      <section id="impact-naturel" class="impact-section">
+        <!-- Section Header -->
+        <div class="impact-header" data-impact-animate="fade-up">
+          <h2 class="impact-title">Notre Impact Naturel</h2>
+          <p class="impact-subtitle">Des solutions saines pour votre bien-être, en harmonie avec la nature</p>
+          <div class="green-divider"></div>
+        </div>
+        <!-- Grid Container -->
+        <div class="impact-grid-container" data-impact-animate="scale-up" data-impact-delay="200">
+          <!-- Card 1 -->
+          <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="400">
+            <div class="card-glow"></div>
+            <div class="card-content">
+              <div class="card-icon">🌿</div>
+              <h3 class="card-title">Ingrédients Naturels</h3>
+              <p class="card-description">Nous sélectionnons rigoureusement des ingrédients d'origine naturelle, issus de l'agriculture biologique et du commerce équitable. Chaque composant est tracé et certifié pour garantir pureté et efficacité.</p>
+              <div class="card-stat">
+                <span class="stat-value" data-green-count="95">0</span>
+                <span class="stat-unit">%</span>
+                <span class="stat-label">Naturel</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 2 -->
+          <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="500">
+            <div class="card-glow"></div>
+            <div class="card-content">
+              <div class="card-icon">🍃</div>
+              <h3 class="card-title">Engagement Écologique</h3>
+              <p class="card-description">Notre démarche environnementale va au-delà des produits : emballages recyclables, réduction des émissions carbone, partenariats avec des initiatives de reforestation. La planète est au cœur de chaque décision.</p>
+              <div class="card-stat">
+                <span class="stat-value" data-green-count="100">0</span>
+                <span class="stat-unit">%</span>
+                <span class="stat-label">Éco-conçu</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 3 -->
+          <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="600">
+            <div class="card-glow"></div>
+            <div class="card-content">
+              <div class="card-icon">✓</div>
+              <h3 class="card-title">Certifications Bio</h3>
+              <p class="card-description">Labels Ecocert, Cosmébio, Nature &amp; Progrès : nos certifications attestent de notre engagement envers des standards de qualité biologique rigoureux. Transparence et traçabilité à chaque étape.</p>
+              <div class="card-stat">
+                <span class="stat-value" data-green-count="15">0</span>
+                <span class="stat-unit">+</span>
+                <span class="stat-label">Certifications</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 4 -->
+          <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="700">
+            <div class="card-glow"></div>
+            <div class="card-content">
+              <div class="card-icon">💚</div>
+              <h3 class="card-title">Bien-être Holistique</h3>
+              <p class="card-description">Au-delà de la beauté, nous cultivons une approche globale du bien-être : santé de la peau, équilibre émotionnel, respect du vivant. Des produits qui prennent soin de vous et de l'environnement.</p>
+              <div class="card-stat">
+                <span class="stat-value" data-green-count="98">0</span>
+                <span class="stat-unit">%</span>
+                <span class="stat-label">Satisfaction</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 5 -->
+          <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="800">
+            <div class="card-glow"></div>
+            <div class="card-content">
+              <div class="card-icon">🌱</div>
+              <h3 class="card-title">Innovation Verte</h3>
+              <p class="card-description">Nos laboratoires développent des formules révolutionnaires alliant biotechnologie et savoir-faire traditionnel. L'innovation au service d'une beauté responsable et efficace.</p>
+              <div class="card-stat">
+                <span class="stat-value" data-green-count="15">0</span>
+                <span class="stat-unit">+</span>
+                <span class="stat-label">Années R&amp;D</span>
+              </div>
+            </div>
+          </article>
+          <!-- Card 6 -->
+          <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="900">
+            <div class="card-glow"></div>
+            <div class="card-content">
+              <div class="card-icon">🌍</div>
+              <h3 class="card-title">Impact Social</h3>
+              <p class="card-description">Nous soutenons des communautés locales, créons des emplois éthiques et investissons dans l'éducation. Chaque achat contribue à un monde plus juste et durable.</p>
+              <div class="card-stat">
+                <span class="stat-value" data-green-count="50">0</span>
+                <span class="stat-unit">+</span>
+                <span class="stat-label">Partenariats</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+    <!-- PARTENAIRES -->
+    <section class="section" id="partenaires">
+      <div class="impact-header" data-impact-animate="fade-up">
+        <h2 class="section__title impact-title">Nos Partenaires</h2>
+        <div class="green-divider"></div>
+      </div>
+      <div class="logos">
+        <div class="logos__grid" id="logoGrid">
+          <div class="logo-tile logo-tile--featured">
+            <img src="images/11.png" alt="DCAP" loading="lazy" />
+            <div class="logo-caption">Soins capillaires</div>
+          </div>
+          <div class="logo-tile logo-tile--featured">
+            <img src="images/1.png" alt="D-White" loading="lazy" />
+            <div class="logo-caption">Soins Dermo-cosmétiques</div>
+          </div>
+          <div class="logo-tile">
+            <img src="images/10.png" alt="Sensilis" loading="lazy" />
+            <div class="logo-caption">Soins Dermo-cosmétiques</div>
+          </div>
+          <div class="logo-tile">
+            <img src="images/4.png" alt="Cumlaude Lab" loading="lazy" />
+            <div class="logo-caption">Santé gynécologique</div>
+          </div>
+          <div class="logo-tile">
+            <img src="images/5.png" alt="Castéra" loading="lazy" />
+            <div class="logo-caption">Gamme bébé</div>
+          </div>
+          <div class="logo-tile">
+            <img src="images/2.png" alt="Buccotherm" loading="lazy" />
+            <div class="logo-caption">Soins Buccodentaires</div>
+          </div>
+          <div class="logo-tile">
+            <img src="images/9.png" alt="Babé" loading="lazy" />
+            <div class="logo-caption">Gamme bébé</div>
+          </div>
+          <div class="logo-tile">
+            <img src="images/6.png" alt="Florame" loading="lazy" />
+            <div class="logo-caption">Gamme Bio Homme</div>
+          </div>
         </div>
       </div>
     </section>
-    <!-- ============================ CONTENU PRINCIPAL ============================ -->
-    <main class="container" id="contenu">
-      <!-- Section d'introduction -->
-      <section class="section">
-        <h2 class="section__title">Votre partenaire en dermo-cosmétique au Maroc</h2>
-        <p class="section__intro">Depuis 15 ans, A2S accompagne les professionnels de la santé et de la beauté avec des solutions certifiées, innovantes et respectueuses de l'environnement.</p>
-        <p class="section__intro">Nous sommes fiers de contribuer au bien-être de milliers de clients à travers tout le Maroc.</p>
-        <!-- ====== Notre Univers (bloc autonome & scoping safe) ====== -->
-        <div class="nu-vars" data-nu>
-          <!-- SECTION : Notre Univers -->
-          <section id="galerie" class="universe-section">
-            <!-- Titre + sous-titre -->
-            <div class="hero-title-container impact-header" data-impact-animate="fade-up">
-              <h1 class="hero-title impact-title" data-animate="fade-up">Notre Univers</h1>
-              <div class="hero-subtitle impact-subtitle" data-animate="fade-up" data-delay="100"> Découvrez l'excellence de la santé &amp; beauté </div>
-              <div class="green-divider"></div>
-            </div>
-            <!-- Grille des cartes -->
-            <div class="nu-grid">
-              <!-- Carte 1 -->
-              <article class="gallery-item" data-animate="fade-up" data-delay="0">
-                <div class="card-inner">
-                  <div class="image-container">
-                    <div class="image-shimmer"></div>
-                    <img src="images/expertise.png" alt="L'expertise santé &amp; beauté" class="gallery-img" loading="lazy">
-                    <div class="image-overlay"></div>
-                  </div>
-                  <div class="gallery-overlay">
-                    <div class="overlay-content">
-                      <div class="icon-wrapper" aria-hidden="true">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                        </svg>
-                      </div>
-                      <h3 class="gallery-title">L'expertise santé &amp; beauté</h3>
-                      <p class="gallery-excerpt">Diagnostic complet et accompagnement professionnel</p>
-                    </div>
-                  </div>
-                  <div class="ripple-container" aria-hidden="true"></div>
-                </div>
-                <div class="card-description" data-lightbox-text="Alliance Synergie Santé est spécialisée dans les soins de la peau avec une démarche complète : diagnostic capillaire, diagnostic de teinte, recommandations personnalisées et accompagnement des professionnels (dermatologues, médecins esthétiques). Toute la chaîne, de la conception à la livraison en pharmacie, est gérée en interne pour garantir l'innovation et la qualité à chaque étape."></div>
-              </article>
-              <!-- Carte 2 -->
-              <article class="gallery-item" data-animate="fade-up" data-delay="100">
-                <div class="card-inner">
-                  <div class="image-container">
-                    <div class="image-shimmer"></div>
-                    <img src="images/partenariat.png" alt="Nos marques partenaires innovantes" class="gallery-img" loading="lazy">
-                    <div class="image-overlay"></div>
-                  </div>
-                  <div class="gallery-overlay">
-                    <div class="overlay-content">
-                      <div class="icon-wrapper" aria-hidden="true">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <circle cx="12" cy="12" r="10"></circle>
-                          <path d="M12 6v6l4 2"></path>
-                        </svg>
-                      </div>
-                      <h3 class="gallery-title">Nos marques partenaires innovantes</h3>
-                      <p class="gallery-excerpt">Sélection d'experts reconnus pour leur efficacité</p>
-                    </div>
-                  </div>
-                  <div class="ripple-container" aria-hidden="true"></div>
-                </div>
-                <div class="card-description" data-lightbox-text="L'univers rassemble une sélection de marques expertes reconnues pour leur efficacité : soins dermo-cosmétiques, hygiène intime, solutions capillaires, produits bucco-dentaires et bien plus (BABÉ, Sensilis, Cumlaude, Dwhite, Florame, Onagrine, Elcéa, Casmara, BuccoTherm, Castera, DCAP, etc.). Chaque marque propose des gammes adaptées à des besoins précis, pour tous types de peaux et tous âges."></div>
-              </article>
-              <!-- Carte 3 -->
-              <article class="gallery-item" data-animate="fade-up" data-delay="200">
-                <div class="card-inner">
-                  <div class="image-container">
-                    <div class="image-shimmer"></div>
-                    <img src="images/engagement.png" alt="L'éthique &amp; l'engagement responsable" class="gallery-img" loading="lazy">
-                    <div class="image-overlay"></div>
-                  </div>
-                  <div class="gallery-overlay">
-                    <div class="overlay-content">
-                      <div class="icon-wrapper" aria-hidden="true">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-                          <path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path>
-                        </svg>
-                      </div>
-                      <h3 class="gallery-title">L'éthique &amp; l'engagement responsable</h3>
-                      <p class="gallery-excerpt">Respect de l'environnement et transparence totale</p>
-                    </div>
-                  </div>
-                  <div class="ripple-container" aria-hidden="true"></div>
-                </div>
-                <div class="card-description" data-lightbox-text="L'entreprise met en avant des valeurs fortes : respect de l'environnement, sécurité des formules, responsabilité sociale et inclusion. Une attention particulière est portée à la transparence, à l'origine des ingrédients et à l'accompagnement écologique tout au long du cycle de vie des produits."></div>
-              </article>
-              <!-- Carte 4 -->
-              <article class="gallery-item" data-animate="fade-up" data-delay="300">
-                <div class="card-inner">
-                  <div class="image-container">
-                    <div class="image-shimmer"></div>
-                    <img src="images/experience.jpg" alt="Expériences &amp; conseils personnalisés" class="gallery-img" loading="lazy">
-                    <div class="image-overlay"></div>
-                  </div>
-                  <div class="gallery-overlay">
-                    <div class="overlay-content">
-                      <div class="icon-wrapper" aria-hidden="true">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                          <circle cx="12" cy="7" r="4"></circle>
-                        </svg>
-                      </div>
-                      <h3 class="gallery-title">Expériences &amp; conseils personnalisés</h3>
-                      <p class="gallery-excerpt">Accompagnement sur-mesure par nos experts</p>
-                    </div>
-                  </div>
-                  <div class="ripple-container" aria-hidden="true"></div>
-                </div>
-                <div class="card-description" data-lightbox-text="Chez Alliance Synergie Santé, le client bénéficie d'une expérience sur-mesure : diagnostic, conseils individualisés, suivi, espace d'informations et d'actualités, campagnes de prévention, événements de formation et interactivité avec une équipe d'experts en santé et beauté. Des supports et outils digitaux accompagnent et facilitent le parcours de soin ou d'achat."></div>
-              </article>
-            </div>
-          </section>
-          <!-- LIGHTBOX (nécessaire pour l'ouverture d'images) -->
-          <div id="nu-lightbox" role="dialog" aria-modal="true" aria-label="Visionneuse d'image" aria-hidden="true">
-            <div class="lightbox-backdrop"></div>
-            <div class="lightbox-content" role="document">
-              <button class="lightbox-close" aria-label="Fermer la visionneuse" type="button">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-              <div class="lightbox-image-container">
-                <img class="lightbox-img" src="" alt="Image agrandie">
-              </div>
-              <div class="lightbox-text-container">
-                <p class="lightbox-text" aria-live="polite"></p>
-                <span class="typing-cursor" aria-hidden="true">|</span>
-              </div>
-            </div>
-          </div>
+    <!-- KPI -->
+    <section class="section" id="chiffres">
+      <div class="impact-header" data-impact-animate="fade-up">
+        <h2 class="section__title impact-title">Chiffres clés</h2>
+        <div class="green-divider"></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi__card">
+          <div class="kpi__value" data-target="15" data-prefix="+">+0</div>
+          <div>Années d'expérience</div>
         </div>
-        <!-- ====== /Notre Univers ====== -->
-        <!-- ========================================           SECTION : NOTRE ENGAGEMENT - VERT & NOIR           ======================================== -->
-        <section id="engagement" class="engagement-section">
-          <!-- Section Header -->
-          <div class="engagement-header impact-header" data-engage-animate="fade-up" data-impact-animate="fade-up">
-            <h2 class="engagement-title impact-title">Notre Engagement</h2>
-            <p class="engagement-subtitle impact-subtitle">Excellence, Innovation &amp; Responsabilité au cœur de notre ADN</p>
-            <div class="green-divider"></div>
-          </div>
-          <!-- Alternating Content Blocks -->
-          <div class="content-blocks">
-            <!-- Block 1: Excellence & Innovation -->
-            <article class="content-block block-left" data-engage-animate="slide-right" data-engage-delay="100">
-              <div class="content-text">
-                <h3 class="block-title" data-text-animate>Excellence &amp; Innovation</h3>
-                <div class="block-description" data-text-animate>
-                  <p>Depuis plus de 15 ans, Alliance Synergie Santé repousse les limites de l'innovation en dermo-cosmétique. Notre laboratoire de R&amp;D développe des formules révolutionnaires, certifiées et testées dermatologiquement, pour offrir des solutions adaptées à tous les types de peau.</p>
-                  <p>Chaque produit est le fruit d'années de recherche et d'une expertise scientifique pointue.</p>
-                </div>
-                <div class="block-badge">Innovation Continue</div>
-              </div>
-              <div class="content-image">
-                <div class="image-blob-mask">
-                  <img src="images/Excellence-Innovation.png" alt="Excellence et Innovation" loading="lazy">
-                </div>
-              </div>
-            </article>
-            <!-- Block 2: Qualité Certifiée -->
-            <article class="content-block block-right" data-engage-animate="slide-left" data-engage-delay="200">
-              <div class="content-image">
-                <div class="image-blob-mask">
-                  <img src="images/Qualite-Certifiee.png" alt="Qualité Certifiée" loading="lazy">
-                </div>
-              </div>
-              <div class="content-text">
-                <h3 class="block-title" data-text-animate>Qualité Certifiée</h3>
-                <div class="block-description" data-text-animate>
-                  <p>Nos standards de qualité sont parmi les plus élevés de l'industrie. Certifications ISO, tests cliniques rigoureux, traçabilité complète des ingrédients : nous ne laissons rien au hasard.</p>
-                  <p>De la conception à la distribution en para-pharmacie ou pharmacie, chaque étape est contrôlée pour garantir l'efficacité et la sécurité de nos produits.</p>
-                </div>
-                <div class="block-badge">Standards Élevés</div>
-              </div>
-            </article>
-            <!-- Block 3: Engagement Responsable -->
-            <article class="content-block block-left" data-engage-animate="slide-right" data-engage-delay="300">
-              <div class="content-text">
-                <h3 class="block-title" data-text-animate>Engagement Responsable</h3>
-                <div class="block-description" data-text-animate>
-                  <p>La durabilité est au cœur de notre démarche. Ingrédients d'origine éthique, packaging éco-conçu, réduction de notre empreinte carbone : nous agissons concrètement pour préserver notre planète.</p>
-                  <p>Notre engagement social se traduit également par des partenariats avec des associations et des programmes d'inclusion.</p>
-                </div>
-                <div class="block-badge">Développement Durable</div>
-              </div>
-              <div class="content-image">
-                <div class="image-blob-mask">
-                  <img src="images/Engagement-Responsable.png" alt="Engagement Responsable" loading="lazy">
-                </div>
-              </div>
-            </article>
-            <!-- Block 4: Accompagnement Personnalisé -->
-            <article class="content-block block-right" data-engage-animate="slide-left" data-engage-delay="400">
-              <div class="content-image">
-                <div class="image-blob-mask">
-                  <img src="images/Accompagnement-Personnalise.png" alt="Accompagnement Personnalisé" loading="lazy">
-                </div>
-              </div>
-              <div class="content-text">
-                <h3 class="block-title" data-text-animate>Accompagnement Personnalisé</h3>
-                <div class="block-description" data-text-animate>
-                  <p>Chaque peau est unique. C'est pourquoi nous proposons un accompagnement sur-mesure : diagnostic personnalisé, conseils d'experts, suivi individuel et formations continues pour les professionnels de santé.</p>
-                  <p>Notre équipe d'experts est à votre écoute pour créer des solutions adaptées à vos besoins spécifiques.</p>
-                </div>
-                <div class="block-badge">Suivi Personnalisé</div>
-              </div>
-            </article>
-          </div>
-        </section>
-        <!-- ========================================           SECTION : NOTRE IMPACT NATUREL - SIMPLIFIED VERSION           ======================================== -->
-        <section id="impact-naturel" class="impact-section">
-          <!-- Section Header -->
-          <div class="impact-header" data-impact-animate="fade-up">
-            <h2 class="impact-title">Notre Impact Naturel</h2>
-            <p class="impact-subtitle">Des solutions saines pour votre bien-être, en harmonie avec la nature</p>
-            <div class="green-divider"></div>
-          </div>
-          <!-- Grid Container -->
-          <div class="impact-grid-container" data-impact-animate="scale-up" data-impact-delay="200">
-            <!-- Card 1 -->
-            <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="400">
-              <div class="card-glow"></div>
-              <div class="card-content">
-                <div class="card-icon">🌿</div>
-                <h3 class="card-title">Ingrédients Naturels</h3>
-                <p class="card-description">Nous sélectionnons rigoureusement des ingrédients d'origine naturelle, issus de l'agriculture biologique et du commerce équitable. Chaque composant est tracé et certifié pour garantir pureté et efficacité.</p>
-                <div class="card-stat">
-                  <span class="stat-value" data-green-count="95">0</span>
-                  <span class="stat-unit">%</span>
-                  <span class="stat-label">Naturel</span>
-                </div>
-              </div>
-            </article>
-            <!-- Card 2 -->
-            <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="500">
-              <div class="card-glow"></div>
-              <div class="card-content">
-                <div class="card-icon">🍃</div>
-                <h3 class="card-title">Engagement Écologique</h3>
-                <p class="card-description">Notre démarche environnementale va au-delà des produits : emballages recyclables, réduction des émissions carbone, partenariats avec des initiatives de reforestation. La planète est au cœur de chaque décision.</p>
-                <div class="card-stat">
-                  <span class="stat-value" data-green-count="100">0</span>
-                  <span class="stat-unit">%</span>
-                  <span class="stat-label">Éco-conçu</span>
-                </div>
-              </div>
-            </article>
-            <!-- Card 3 -->
-            <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="600">
-              <div class="card-glow"></div>
-              <div class="card-content">
-                <div class="card-icon">✓</div>
-                <h3 class="card-title">Certifications Bio</h3>
-                <p class="card-description">Labels Ecocert, Cosmébio, Nature &amp; Progrès : nos certifications attestent de notre engagement envers des standards de qualité biologique rigoureux. Transparence et traçabilité à chaque étape.</p>
-                <div class="card-stat">
-                  <span class="stat-value" data-green-count="15">0</span>
-                  <span class="stat-unit">+</span>
-                  <span class="stat-label">Certifications</span>
-                </div>
-              </div>
-            </article>
-            <!-- Card 4 -->
-            <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="700">
-              <div class="card-glow"></div>
-              <div class="card-content">
-                <div class="card-icon">💚</div>
-                <h3 class="card-title">Bien-être Holistique</h3>
-                <p class="card-description">Au-delà de la beauté, nous cultivons une approche globale du bien-être : santé de la peau, équilibre émotionnel, respect du vivant. Des produits qui prennent soin de vous et de l'environnement.</p>
-                <div class="card-stat">
-                  <span class="stat-value" data-green-count="98">0</span>
-                  <span class="stat-unit">%</span>
-                  <span class="stat-label">Satisfaction</span>
-                </div>
-              </div>
-            </article>
-            <!-- Card 5 -->
-            <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="800">
-              <div class="card-glow"></div>
-              <div class="card-content">
-                <div class="card-icon">🌱</div>
-                <h3 class="card-title">Innovation Verte</h3>
-                <p class="card-description">Nos laboratoires développent des formules révolutionnaires alliant biotechnologie et savoir-faire traditionnel. L'innovation au service d'une beauté responsable et efficace.</p>
-                <div class="card-stat">
-                  <span class="stat-value" data-green-count="15">0</span>
-                  <span class="stat-unit">+</span>
-                  <span class="stat-label">Années R&amp;D</span>
-                </div>
-              </div>
-            </article>
-            <!-- Card 6 -->
-            <article class="impact-card" data-impact-animate="fade-in" data-impact-delay="900">
-              <div class="card-glow"></div>
-              <div class="card-content">
-                <div class="card-icon">🌍</div>
-                <h3 class="card-title">Impact Social</h3>
-                <p class="card-description">Nous soutenons des communautés locales, créons des emplois éthiques et investissons dans l'éducation. Chaque achat contribue à un monde plus juste et durable.</p>
-                <div class="card-stat">
-                  <span class="stat-value" data-green-count="50">0</span>
-                  <span class="stat-unit">+</span>
-                  <span class="stat-label">Partenariats</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
-      </section>
-      <!-- PARTENAIRES -->
-      <section class="section" id="partenaires">
-        <div class="impact-header" data-impact-animate="fade-up">
-          <h2 class="section__title impact-title">Nos Partenaires</h2>
-          <div class="green-divider"></div>
+        <div class="kpi__card">
+          <div class="kpi__value" data-target="82" data-prefix="+">+0</div>
+          <div>Produits certifiés</div>
         </div>
-        <div class="logos">
-          <div class="logos__grid" id="logoGrid">
-            <div class="logo-tile logo-tile--featured">
-              <img src="images/11.png" alt="DCAP" loading="lazy" />
-              <div class="logo-caption">Soins capillaires</div>
-            </div>
-            <div class="logo-tile logo-tile--featured">
-              <img src="images/1.png" alt="D-White" loading="lazy" />
-              <div class="logo-caption">Soins Dermo-cosmétiques</div>
-            </div>
-            <div class="logo-tile">
-              <img src="images/10.png" alt="Sensilis" loading="lazy" />
-              <div class="logo-caption">Soins Dermo-cosmétiques</div>
-            </div>
-            <div class="logo-tile">
-              <img src="images/4.png" alt="Cumlaude Lab" loading="lazy" />
-              <div class="logo-caption">Santé gynécologique</div>
-            </div>
-            <div class="logo-tile">
-              <img src="images/5.png" alt="Castéra" loading="lazy" />
-              <div class="logo-caption">Gamme bébé</div>
-            </div>
-            <div class="logo-tile">
-              <img src="images/2.png" alt="Buccotherm" loading="lazy" />
-              <div class="logo-caption">Soins Buccodentaires</div>
-            </div>
-            <div class="logo-tile">
-              <img src="images/9.png" alt="Babé" loading="lazy" />
-              <div class="logo-caption">Gamme bébé</div>
-            </div>
-            <div class="logo-tile">
-              <img src="images/6.png" alt="Florame" loading="lazy" />
-              <div class="logo-caption">Gamme Bio Homme</div>
-            </div>
-          </div>
+        <div class="kpi__card">
+          <div class="kpi__value" data-target="680" data-prefix="+">+0</div>
+          <div>Partenaires nationaux</div>
         </div>
-      </section>
-      <!-- KPI -->
-      <section class="section" id="chiffres">
-        <div class="impact-header" data-impact-animate="fade-up">
-          <h2 class="section__title impact-title">Chiffres clés</h2>
-          <div class="green-divider"></div>
-        </div>
-        <div class="kpi">
-          <div class="kpi__card">
-            <div class="kpi__value" data-target="15" data-prefix="+">+0</div>
-            <div>Années d'expérience</div>
-          </div>
-          <div class="kpi__card">
-            <div class="kpi__value" data-target="54" data-prefix="+">+0</div>
-            <div>Produits certifiés</div>
-          </div>
-          <div class="kpi__card">
-            <div class="kpi__value" data-target="230" data-prefix="+">+0</div>
-            <div>Partenaires nationaux</div>
-          </div>
-          <div class="kpi__card">
-            <div class="kpi__value" data-target="10754" data-prefix="+">+0</div>
-            <div>Clients satisfaits</div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <!-- ===== Footer sophistiqué vert/noir ===== -->
-    <footer class="footer-greenblack" role="contentinfo">
-      <!-- Sprite SVG (icônes réelles) -->
-      <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-        <defs>
-          <!-- LinkedIn -->
-          <symbol id="i-linkedin" viewBox="0 0 24 24">
-            <path d="M20.45 20.45h-3.56v-5.6c0-1.34-.02-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98v5.69H9.29V9.75h3.41v1.46h.05c.48-.9 1.66-1.85 3.41-1.85 3.65 0 4.33 2.4 4.33 5.52v5.57zM6.16 8.29a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM4.38 20.45h3.56V9.75H4.38v10.7zM22.23 0H1.77C.79 0 0 .79 0 1.77v20.46C0 23.21.79 24 1.77 24h20.46C23.21 24 24 23.21 24 22.23V1.77C24 .79 23.21 0 22.23 0z" />
-          </symbol>
-          <!-- Facebook -->
-          <symbol id="i-facebook" viewBox="0 0 24 24">
-            <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.35C0 23.407.593 24 1.325 24H12.82v-9.294H9.692V11.01h3.127V8.414c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.794.716-1.794 1.764v2.313h3.587l-.467 3.696h-3.12V24h6.116C23.407 24 24 23.407 24 22.675V1.325C24 .593 23.407 0 22.675 0z" />
-          </symbol>
-          <!-- Instagram -->
-          <symbol id="i-instagram" viewBox="0 0 24 24">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.056 1.97.24 2.427.401a4.9 4.9 0 0 1 1.77 1.153 4.9 4.9 0 0 1 1.153 1.77c.161.457.345 1.257.401 2.427.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.24 1.97-.401 2.427a4.9 4.9 0 0 1-1.153 1.77 4.9 4.9 0 0 1-1.77 1.153c-.457.161-1.257.345-2.427.401-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.24-2.427-.401a4.9 4.9 0 0 1-1.77-1.153 4.9 4.9 0 0 1-1.153-1.77c-.161-.457-.345-1.257-.401-2.427C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.056-1.17.24-1.97.401-2.427a4.9 4.9 0 0 1 1.153-1.77A4.9 4.9 0 0 1 5.557 1.73c.457-.161 1.257-.345 2.427-.401C9.25 1.27 9.63 1.163 12 1.163zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm7.2-1.443a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z" />
-          </symbol>
-          <!-- YouTube -->
-          <symbol id="i-youtube" viewBox="0 0 24 24">
-            <path d="M23.5 6.2a3.06 3.06 0 0 0-2.16-2.16C19.48 3.5 12 3.5 12 3.5s-7.48 0-9.34.54A3.06 3.06 0 0 0 .5 6.2 32.6 32.6 0 0 0 0 12a32.6 32.6 0 0 0 .5 5.8 3.06 3.06 0 0 0 2.16 2.16C4.52 20.5 12 20.5 12 20.5s7.48 0 9.34-.54a3.06 3.06 0 0 0 2.16-2.16A32.6 32.6 0 0 0 24 12a32.6 32.6 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z" />
-          </symbol>
-          <!-- X -->
-          <symbol id="i-x" viewBox="0 0 24 24">
-            <path d="M18.244 2H21l-6.5 7.43L22.5 22h-6.9l-4.8-6.26L4.4 22H2l7-8L1.8 2h7l4.2 5.54L18.244 2zM17 20h2.1L8.1 4H6z" />
-          </symbol>
-          <!-- TikTok -->
-          <symbol id="i-tiktok" viewBox="0 0 24 24">
-            <path d="M14.5 3.1v6.4a4.9 4.9 0 1 1-4 4.8V12a2.7 2.7 0 1 0 2.7 2.7V3.1h1.3z" />
-            <path d="M15.2 3.3a6.9 6.9 0 0 0 5.2 2.1v2.3a8.9 8.9 0 0 1-5.2-1.8V3.3z" />
-          </symbol>
-        </defs>
-      </svg>
-      <div class="footer-container">
-        <!-- Haut : logo + nom + navigation -->
-        <div class="footer-top">
-          <div class="footer-brand">
-            <img src="images/logo principal.png" alt="ALLIANCE SYNERGIE SANTÉ" class="brand-logo">
-            <span class="brand-name">ALLIANCE SYNERGIE SANTÉ</span>
-          </div>
-          <nav class="footer-links" aria-label="Liens du site">
-            <a href="accueil.html">Accueil</a>
-            <a href="pages/chaine-de-valeurs.html">Chaîne de valeurs</a>
-            <a href="pages/marque-propre-A2S.html">Marques propre A2S</a>
-            <a href="pages/marque-partenaire.html">Marques partenaires</a>
-            <a href="pages/mediatheque.html">Médiathèque</a>
-            <a href="pages/ambassadeur.html">Influenceurs</a>
-            <a href="pages/espace-pro.html">Espace Pro</a>
-            <a href="pages/carrieres.html">Carrières</a>
-            <a href="pages/contact.html">Contact</a>
-          </nav>
-        </div>
-        <!-- Bas : Réseaux + Copyright -->
-        <div class="footer-bottom">
-          <nav class="social" aria-label="Réseaux sociaux">
-            <a href="https://www.linkedin.com/company/a2smaroc" aria-label="LinkedIn">
-              <svg>
-                <use href="#i-linkedin" />
-              </svg>
-            </a>
-            <a href="https://www.facebook.com/alliancesynergiesanteofficiel" aria-label="Facebook">
-              <svg>
-                <use href="#i-facebook" />
-              </svg>
-            </a>
-            <a href="https://www.instagram.com/a2s.maroc.officiel" aria-label="Instagram">
-              <svg>
-                <use href="#i-instagram" />
-              </svg>
-            </a>
-            <a href="https://www.youtube.com/c/AllianceSynergieSant%C3%A9" aria-label="YouTube">
-              <svg>
-                <use href="#i-youtube" />
-              </svg>
-            </a>
-            <a href="https://x.com/A2sSante" aria-label="X (Twitter)">
-              <svg>
-                <use href="#i-x" />
-              </svg>
-            </a>
-            <a href="https://www.tiktok.com/@a2s.officiel" aria-label="TikTok">
-              <svg>
-                <use href="#i-tiktok" />
-              </svg>
-            </a>
-          </nav>
-          <small>© <span id="year"></span> ALLIANCE SYNERGIE SANTÉ — Tous droits réservés. </small>
+        <div class="kpi__card">
+          <div class="kpi__value" data-target="50700" data-prefix="+">+0</div>
+          <div>Clients satisfaits</div>
         </div>
       </div>
-    </footer>
-    <!-- ============================ SCRIPTS ============================ -->
-    <!-- ====== NOTRE UNIVERS – JS scoppé ====== -->
-  </body>
+    </section>
+  </main>
+<script src="../navbar-loader.js"></script>
+<script src="../footer-loader.js"></script>
+</body>
 </html>
