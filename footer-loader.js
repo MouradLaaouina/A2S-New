@@ -15,11 +15,11 @@ document.addEventListener("DOMContentLoaded", function () {
   // Charger le CSS du footer
   const footerStyle = document.createElement("link");
   footerStyle.rel = "stylesheet";
-  footerStyle.href = "../footer.css";
+  footerStyle.href = "footer.css";
   document.head.appendChild(footerStyle);
 
   // Charger le contenu HTML du footer
-  fetch("../footer.html")
+  fetch("footer.html")
     .then(response => {
       if (!response.ok) throw new Error("Erreur de chargement du footer");
       return response.text();

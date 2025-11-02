@@ -1,7 +1,7 @@
 // Fonction pour charger la navbar
 function loadNavbar() {
   // Créer les éléments de lien pour les styles
-  const existingStyles = document.querySelector('link[href="../navbar.css"]');
+  const existingStyles = document.querySelector('link[href="navbar.css"]');
   if (!existingStyles) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -10,7 +10,7 @@ function loadNavbar() {
   }
 
   // Charger le HTML de la navbar
-  fetch('../navbar.html')
+  fetch('navbar.html')
     .then(response => response.text())
     .then(html => {
       // Injecter la navbar dans l'élément avec l'id navbar-container
@@ -18,7 +18,7 @@ function loadNavbar() {
       
       // Charger et exécuter le script de la navbar
       const script = document.createElement('script');
-      script.src = '../navbar.js';
+      script.src = 'navbar.js';
       document.body.appendChild(script);
     })
     .catch(error => {
