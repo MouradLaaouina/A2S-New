@@ -5,7 +5,7 @@ function loadNavbar() {
   if (!existingStyles) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = '../navbar.css';
+    link.href = 'navbar.css';
     document.head.appendChild(link);
   }
 
