@@ -1,901 +1,454 @@
-/* ================================================ */
-/* CSS pour MOT-PRESIDENT */
-/* ================================================ */
+    :root {
+      --color-primary: #2f6b2f;
+      --color-primary-dark: #1f4620;
+      --color-primary-light: #58a358;
+      --color-accent: #d4af37;
+      --color-text: #0f1419;
+      --color-text-secondary: #6b7280;
+      --color-surface: #ffffff;
+      --color-surface-alt: #f9fafb;
+      --color-border: #e5e7eb;
+      --color-border-light: #f3f4f6;
 
-:root {
-      /* Primitive Color Tokens */
-      --color-white: rgba(255, 255, 255, 1);
-      --color-black: rgba(0, 0, 0, 1);
-      --color-cream-50: rgba(252, 252, 249, 1);
-      --color-cream-100: rgba(255, 255, 253, 1);
-      --color-gray-200: rgba(245, 245, 245, 1);
-      --color-gray-300: rgba(167, 169, 169, 1);
-      --color-gray-400: rgba(119, 124, 124, 1);
-      --color-slate-500: rgba(98, 108, 113, 1);
-      --color-brown-600: rgba(94, 82, 64, 1);
-      --color-charcoal-700: rgba(31, 33, 33, 1);
-      --color-charcoal-800: rgba(38, 40, 40, 1);
-      --color-slate-900: rgba(19, 52, 59, 1);
-      --color-teal-300: rgba(50, 184, 198, 1);
-      --color-teal-400: rgba(45, 166, 178, 1);
-      --color-teal-500: rgba(33, 128, 141, 1);
-      --color-teal-600: rgba(29, 116, 128, 1);
-      --color-teal-700: rgba(26, 104, 115, 1);
-      --color-teal-800: rgba(41, 150, 161, 1);
-      --color-red-400: rgba(255, 84, 89, 1);
-      --color-red-500: rgba(192, 21, 47, 1);
-      --color-orange-400: rgba(230, 129, 97, 1);
-      --color-orange-500: rgba(168, 75, 47, 1);
+      --font-family-display: 'Playfair Display', serif;
+      --font-family-body: 'Sora', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-family-signature: 'Caveat', cursive;
 
-      /* RGB versions for opacity control */
-      --color-brown-600-rgb: 94, 82, 64;
-      --color-teal-500-rgb: 33, 128, 141;
-      --color-slate-900-rgb: 19, 52, 59;
-      --color-slate-500-rgb: 98, 108, 113;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+      --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
 
-      /* Semantic Color Tokens */
-      --color-background: var(--color-cream-50);
-      --color-surface: var(--color-cream-100);
-      --color-text: var(--color-slate-900);
-      --color-text-secondary: var(--color-slate-500);
-      --color-primary: var(--color-teal-500);
-
-      /* Typography */
-      --font-family-base: "FKGroteskNeue", "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-size-base: 14px;
-      --font-size-lg: 16px;
-      --font-size-xl: 18px;
-      --font-size-2xl: 20px;
-      --font-size-3xl: 24px;
-      --font-size-4xl: 30px;
-      --font-weight-normal: 400;
-      --font-weight-medium: 500;
-      --font-weight-semibold: 550;
-      --font-weight-bold: 600;
-      --line-height-normal: 1.5;
-      --line-height-tight: 1.2;
-
-      /* Spacing */
-      --space-8: 8px;
-      --space-16: 16px;
-      --space-24: 24px;
-      --space-32: 32px;
-      --space-48: 48px;
-      --space-64: 64px;
-
-      /* Border Radius */
-      --radius-base: 8px;
-      --radius-lg: 12px;
-      --radius-xl: 16px;
-
-      /* Shadows */
-      --shadow-soft: 0 20px 60px rgba(0, 0, 0, 0.08);
-      --shadow-elegant: 0 10px 40px rgba(0, 0, 0, 0.06);
+      --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     @media (prefers-color-scheme: dark) {
       :root {
-        --color-background: var(--color-charcoal-700);
-        --color-surface: var(--color-charcoal-800);
-        --color-text: var(--color-gray-200);
-        --color-text-secondary: rgba(167, 169, 169, 0.7);
-        --color-primary: var(--color-teal-300);
+        --color-text: #f5f5f5;
+        --color-text-secondary: #d1d5db;
+        --color-surface: #0f1419;
+        --color-surface-alt: #1a1f2e;
+        --color-border: #374151;
+        --color-border-light: #2d3748;
       }
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
     body {
-      font-family: var(--font-family-base);
-      background: none;
-      background-color: var(--color-background);
+      font-family: var(--font-family-body);
       color: var(--color-text);
-      line-height: var(--line-height-normal);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: var(--space-32);
-      position: relative;
+      background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-alt) 100%);
+      line-height: 1.6;
       overflow-x: hidden;
-      transition: overflow 0.3s ease;
     }
 
-    /* Empêcher le défilement quand le menu mobile est ouvert */
-    body.no-scroll {
-      overflow: hidden;
-      height: 100vh;
-    }
-
-    /* Decorative geometric elements removed */
-
-    .container { max-width: 1200px; width: 100%; position: relative; z-index: 1; }
-
-    .president-card {
-      background: transparent; /* remove card surface */
-      border-radius: 0;        /* remove rounded corners */
-      box-shadow: none;        /* remove shadow */
-      overflow: visible;       /* allow natural overflow */
-      position: relative;
-    }
-
-    /* Decorative accent cube */
-    .president-card::before { display: none; }
-
-    .card-content {
-      display: grid;
-      grid-template-columns: 450px 1fr;
-      gap: var(--space-64);
-      padding: var(--space-64);
-      position: relative;
-      z-index: 1;
-    }
-
-    .photo-section { position: relative; }
-    .photo-wrapper {
-      position: relative;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-elegant);
-    }
-    .photo-wrapper::after {
+    /* AMBIENT BACKGROUND */
+    body::before {
       content: '';
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.02) 100%);
-      pointer-events: none;
-    }
-    .president-photo { width: 100%; height: auto; display: block; object-fit: cover; }
-    .photo-section::after {
-      content: '';
-      position: absolute;
-      bottom: -20px; right: -20px;
-      width: 120px; height: 120px;
-      background: linear-gradient(135deg, rgba(33, 128, 141, 0.08) 0%, rgba(33, 128, 141, 0.02) 100%);
-      border-radius: var(--radius-base);
-      z-index: -1;
-    }
-
-    .content-section { display: flex; flex-direction: column; justify-content: center; padding: var(--space-24) 0; }
-
-    .section-label {
-      font-size: var(--font-size-base);
-      font-weight: var(--font-weight-medium);
-      color: var(--color-primary);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: var(--space-16);
-      position: relative; display: inline-block;
-    }
-    .section-label::after {
-      content: ''; position: absolute; bottom: -4px; left: 0;
-      width: 40px; height: 2px; background: var(--color-primary);
-    }
-
-    .president-name {
-      font-size: 42px; font-weight: var(--font-weight-bold);
-      color: var(--color-text); margin-bottom: var(--space-8);
-      line-height: var(--line-height-tight); letter-spacing: -0.02em;
-    }
-    .president-title { font-size: var(--font-size-xl); font-weight: var(--font-weight-medium); color: var(--color-text-secondary); margin-bottom: var(--space-48); }
-
-    .president-message { font-size: var(--font-size-lg); line-height: 1.8; color: var(--color-text); margin-bottom: var(--space-32); white-space: normal; }
-    .president-message p { margin-bottom: 1em; }
-
-    /* Citation et mise en avant */
-    .lead { font-size: 1.15rem; line-height: 1.9; color: #748978; font-weight: 500; }
-    .lead::first-letter {
-      float: left;
-      font-size: 3.2rem; line-height: 1;
-      padding-right: .2rem; padding-top: .15rem; color: #2f6b2f;
-    }
-    .ceo-quote {
-      border-left: 4px solid #2f6b2f; padding: .5rem 1rem; margin: 1rem 0;
-      font-style: italic; background: #e8f5ee; border-radius: 8px;
-      color: #4a5568;
-    }
-    .special { font-weight: 800; color: #2f6b2f; }
-
-    /* Signature textuelle */
-    .signature {
-      font-size: var(--font-size-lg);
-      font-weight: var(--font-weight-semibold);
-      color: var(--color-text);
-      font-style: italic;
-      margin-top: var(--space-24);
-      position: relative;
-      padding-left: var(--space-24);
-    }
-    .signature::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 50%;
-      transform: translateY(-50%);
-      width: 4px; height: 40px;
-      background: var(--color-primary);
-      border-radius: 2px;
-    }
-
-    /* Bloc signature manuscrite */
-    .ceo-signature { margin-top: 14px; text-align: right; }
-    .ceo-signature .sign {
-      font-family: 'Caveat', cursive;
-      font-size: 2rem; color: #2f6b2f; line-height: 1;
-      display: inline-block; transform: rotate(-2deg);
-    }
-    .ceo-signature .role { color: #4b5563; font-size: 0.95rem; margin-top: .2rem; }
-
-    /* Responsive */
-    @media (max-width: 1024px) {
-      .card-content { grid-template-columns: 1fr; gap: var(--space-48); padding: var(--space-48); }
-      .photo-section { max-width: 400px; margin: 0 auto; }
-      .content-section { padding: 0; }
-    }
-    @media (max-width: 768px) {
-      body { padding: var(--space-16); }
-      .card-content { padding: var(--space-32); gap: var(--space-32); }
-      .president-name { font-size: 32px; }
-      .president-title { font-size: var(--font-size-base); }
-      .president-message { font-size: var(--font-size-base); }
-      .lead::first-letter { float: none; font-size: inherit; padding: 0; color: inherit; }
-    }
-
-    @media (prefers-color-scheme: dark) {
-      body { background: none; background-color: var(--color-background); }
-      .president-card { background: transparent; box-shadow: none; }
-      .president-card::before { background: rgba(50, 184, 198, 0.08); }
-      .photo-section::after {
-        background: linear-gradient(135deg, rgba(50, 184, 198, 0.1) 0%, rgba(50, 184, 198, 0.03) 100%);
-      }
-      .ceo-quote { background: color-mix(in srgb, #2f6b2f 12%, transparent); border-left-color: var(--color-teal-300); }
-    }
-
-/* Design System - variables spécifiques à la navbar (scopées à .nav) */
-    .nav {
-      --color-white: #fff;
-      --brand: #58b840;
-      --brand-rgb: 88, 184, 64;
-
-      --color-cream-50: #fcfcf9;
-      --color-cream-100: #fffffd;
-      --color-slate-500: #626c71;
-      --color-slate-900: #13343b;
-      --color-brown-600-rgb: 94, 82, 64;
-
-      --color-background: var(--color-cream-50);
-      --color-surface: var(--color-cream-100);
-      --color-text: var(--color-slate-900);
-      --color-text-secondary: var(--color-slate-500);
-      --color-primary: var(--brand);
-
-      --nav-surface: rgba(255, 255, 255, 0.85);
-      --nav-border: rgba(var(--brand-rgb), 0.28);
-      --nav-chip: rgba(0, 0, 0, 0.04);
-
-      --radius-full: 9999px;
-      --radius-2xl: 20px;
-
-      --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-size-sm: 12px;
-
-      --duration-fast: 150ms;
-      --duration-normal: 250ms;
-      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      [data-theme="dark"] .nav,
-      .nav {
-        --color-background: #1f2121;
-        --color-surface: #262828;
-        --color-text: #f5f5f5;
-        --color-text-secondary: rgba(245, 245, 245, 0.7);
-        --nav-surface: rgba(26, 26, 26, 0.85);
-        --nav-border: rgba(var(--brand-rgb), 0.35);
-        --nav-chip: rgba(255, 255, 255, 0.06);
-      }
-    }
-
-    [data-theme="dark"] .nav {
-      --color-background: #1f2121;
-      --color-surface: #262828;
-      --color-text: #f5f5f5;
-      --color-text-secondary: rgba(245, 245, 245, 0.7);
-      --nav-surface: rgba(26, 26, 26, 0.85);
-      --nav-border: rgba(var(--brand-rgb), 0.35);
-      --nav-chip: rgba(255, 255, 255, 0.06);
-    }
-
-    [data-theme="light"] .nav {
-      --color-background: var(--color-cream-50);
-      --color-surface: var(--color-cream-100);
-      --color-text: var(--color-slate-900);
-      --color-text-secondary: var(--color-slate-500);
-      --nav-surface: rgba(255, 255, 255, 0.85);
-      --nav-border: rgba(var(--brand-rgb), 0.28);
-      --nav-chip: rgba(0, 0, 0, 0.04);
-    }
-
-    body { padding-top: var(--nav-h, 72px); }
-
-    /* Navigation Bar */
-    .nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; font-family: var(--font-family-base); }
-    .nav__bar {
-      display: flex; align-items: center; justify-content: space-between; gap: .75rem;
-      padding: .75rem clamp(16px, 4vw, 32px);
-      background: var(--nav-surface);
-      backdrop-filter: saturate(120%) blur(16px);
-      -webkit-backdrop-filter: saturate(120%) blur(16px);
-      border-bottom: 1px solid var(--nav-border);
-      box-shadow: 0 12px 28px -8px rgba(0,0,0,.18);
-      transition: all var(--duration-normal) var(--ease-standard);
-    }
-
-    .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: inherit; }
-    .brand__logo-wrap {
-      width: 42px; height: 42px; display: grid; place-items: center;
-      border-radius: var(--radius-full); background: var(--nav-chip); border: 1px solid var(--nav-border); overflow: hidden;
-    }
-    .brand__logo { width: 28px; height: 28px; object-fit: contain; }
-    .brand__name { font-weight: 800; letter-spacing: .2px; font-size: 14px; }
-
-    .nav__menu { display: flex; align-items: center; gap: .25rem; list-style: none; }
-    .nav__item { position: relative; }
-
-    .nav__btn, .nav__link {
-      display: flex; align-items: center; gap: .35rem;
-      padding: .55rem .7rem; border-radius: .65rem; border: 1px solid transparent;
-      background: var(--nav-chip); color: var(--color-text); text-decoration: none;
-      font-weight: 600; font-size: var(--font-size-sm); transition: all var(--duration-fast) var(--ease-standard);
-      cursor: pointer;
-    }
-    .nav__btn:hover, .nav__link:hover {
-      transform: translateY(-2px);
-      border-color: var(--nav-border);
-      background: var(--color-primary);
-      color: var(--color-white);
-    }
-    .nav__link--cta { background: var(--color-primary); color: var(--color-white); font-weight: 700; }
-    .nav__link--cta:hover { filter: brightness(.95); }
-
-    .dropdown {
-      position: absolute; left: 0; top: calc(100% + 10px); min-width: 260px;
-      background: var(--color-surface); border: 1px solid var(--nav-border);
-      border-radius: var(--radius-2xl);
-      box-shadow: 0 24px 48px -12px rgba(0,0,0,.25);
-      opacity: 0; transform: translateY(-6px); pointer-events: none;
-      transition: all var(--duration-fast) var(--ease-standard); padding: .5rem;
-    }
-    .nav__item[aria-expanded="true"] > .dropdown { opacity: 1; transform: translateY(0); pointer-events: auto; }
-
-    .dropdown a {
-      display: flex; gap: .6rem; align-items: center; padding: .6rem .7rem;
-      border-radius: .6rem; color: var(--color-text); text-decoration: none;
-      transition: all var(--duration-fast) var(--ease-standard);
-    }
-    .dropdown a:hover { background: rgba(var(--brand-rgb), .12); color: var(--color-primary); transform: translateX(4px); }
-    .dropdown-icon { font-size: 1.2em; }
-    .dropdown-content { display: flex; flex-direction: column; }
-    .dropdown-title { font-weight: 700; font-size: var(--font-size-sm); }
-    .dropdown-desc { font-size: 11px; color: var(--color-text-secondary); }
-
-    .nav__tools { display: flex; align-items: center; gap: .5rem; }
-    .nav .theme-toggle {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; border-radius: var(--radius-full);
-      border: 1px solid var(--nav-border); background: var(--nav-chip);
-      cursor: pointer; transition: all var(--duration-fast) var(--ease-standard);
-    }
-    .nav .theme-toggle:hover { background: var(--color-primary); border-color: var(--color-primary); transform: rotate(180deg); }
-    .nav .theme-toggle svg { width: 18px; height: 18px; }
-
-    .nav .burger {
-      display: none; flex-direction: column; align-items: center; justify-content: center;
-      padding: .5rem; border-radius: .6rem; border: 1px solid var(--nav-border);
-      background: var(--nav-chip); cursor: pointer; gap: 5px;
-    }
-    .nav .burger span { display: block; width: 22px; height: 2px; background: currentColor; transition: all var(--duration-fast) var(--ease-standard); }
-
-    /* Mobile Panel */
-    .panel {
-      position: fixed; inset: 0; z-index: 950; background: var(--color-background);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      display: grid; grid-template-rows: auto 1fr auto;
-      padding: calc(var(--nav-h, 72px) + 20px) 20px 20px;
-      opacity: 0; pointer-events: none; transition: opacity var(--duration-normal) var(--ease-standard);
-      overflow-y: auto;
-    }
-    .panel--open { opacity: 1; pointer-events: auto; }
-    .panel__section { border: 1px solid var(--nav-border); border-radius: var(--radius-2xl); background: var(--color-surface); overflow: hidden; margin-bottom: .5rem; }
-    .panel__trigger {
-      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .5rem;
-      padding: 14px; border: 0; background: none; color: var(--color-text); font-weight: 800; font-size: 14px; cursor: pointer;
-    }
-    .panel__content { max-height: 0; overflow: hidden; transition: max-height var(--duration-normal) var(--ease-standard); }
-    .panel__section[aria-expanded="true"] .panel__content { max-height: 520px; }
-    .panel__content a {
-      display: flex; gap: .6rem; align-items: center; padding: .8rem 1rem; color: var(--color-text);
-      text-decoration: none; border-top: 1px solid rgba(94,82,64,.12); transition: background var(--duration-fast) var(--ease-standard);
-    }
-    .panel__content a:hover { background: rgba(var(--brand-rgb), .08); }
-
-    /* Responsive */
-    @media (max-width: 960px) {
-      .nav__menu { display: none; }
-      .nav .burger { display: inline-flex; }
-    }
-
-/* Page palette in dark mode (mirror of prefers-color-scheme: dark) */
-    html[data-theme="dark"] {
-      --color-background: var(--color-charcoal-700);
-      --color-surface: var(--color-charcoal-800);
-      --color-text: var(--color-gray-200);
-      --color-text-secondary: rgba(167, 169, 169, 0.7);
-      --color-primary: var(--color-teal-300);
-    }
-
-    html[data-theme="dark"] body {
-      background: none;
-      background-color: var(--color-background);
-      color: var(--color-text);
-    }
-    html[data-theme="dark"] .president-card {
-      background: transparent;
-      box-shadow: none;
-    }
-    html[data-theme="dark"] .president-card::before {
-      background: rgba(50, 184, 198, 0.08);
-    }
-    html[data-theme="dark"] .photo-section::after {
-      background: linear-gradient(135deg, rgba(50, 184, 198, 0.1) 0%, rgba(50, 184, 198, 0.03) 100%);
-    }
-    html[data-theme="dark"] .ceo-quote {
-      background: color-mix(in srgb, #ffffff 12%, transparent);
-      border-left-color: var(--color-teal-300);
-    }
-    
-    /* Ensure time-based light theme wins over system dark */
-    html[data-theme="light"] body {
-      background: none;
-      background-color: var(--color-background);
-      color: var(--color-text);
-    }
-    html[data-theme="light"] .president-card {
-      background: transparent;
-      box-shadow: none;
-    }
-    html[data-theme="light"] .president-card::before {
-      background: rgba(33, 128, 141, 0.05);
-    }
-    html[data-theme="light"] .photo-section::after {
-      background: linear-gradient(135deg, rgba(33, 128, 141, 0.08) 0%, rgba(33, 128, 141, 0.02) 100%);
-    }
-    html[data-theme="light"] .ceo-quote {
-      background: #e8f5ee;
-      border-left-color: var(--color-teal-500);
-    }
-
-/* ============================================
-       VARIABLES COULEURS VERT ET NOIR
-       ============================================ */
-    :root {
-      /* Nouvelles couleurs - Vert et Noir */
-      --primary: #1a2f1a;      /* Vert très foncé / Noir verdâtre */
-      --secondary: #2d5a2d;    /* Vert foncé */
-      --accent: #4a8c4a;       /* Vert medium */
-      --light: #f1f8f1;        /* Vert très clair */
-      --white: #ffffff;
-      --dark-text: #1a2f1a;    /* Vert très foncé pour le texte */
-      
-      /* Gradients avec les nouvelles couleurs */
-      --gradient-primary: linear-gradient(135deg, #1a2f1a 0%, #2d5a2d 100%);
-      --gradient-accent: linear-gradient(135deg, #4a8c4a 0%, #6bac6b 100%);
-      
-      /* Spacing */
-      --spacing-xs: 0.5rem;
-      --spacing-sm: 1rem;
-      --spacing-md: 2rem;
-      --spacing-lg: 4rem;
-      
-      /* Typography */
-      --font-primary: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      
-      /* Transitions */
-      --transition-fast: 0.2s ease;
-      --transition-normal: 0.3s ease;
-      
-      /* Z-index layers */
-      --z-navbar: 2000;
-    }
-
-    /* ============================================
-       NAVIGATION STYLES
-       ============================================ */
-    .navbar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
-      z-index: var(--z-navbar);
-      transition: all var(--transition-normal);
+      height: 100%;
+      pointer-events: none;
+      z-index: -2;
+      background: radial-gradient(circle at 20% 50%, rgba(47, 107, 47, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
     }
 
-    .navbar.scrolled {
-      box-shadow: 0 4px 30px rgba(26, 47, 26, 0.15);
-    }
-
-    .nav-container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 var(--spacing-md);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      height: 80px;
-    }
-
-    .nav-brand {
-      display: flex;
-      align-items: center;
-      gap: var(--spacing-sm);
-      text-decoration: none;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: -0.5px;
-      transition: transform var(--transition-fast);
-    }
-
-    .nav-brand:hover {
-      transform: translateY(-2px);
-    }
-
-    .brand-logo {
-      width: 40px;
-      height: 40px;
-      object-fit: contain;
-      border-radius: 8px;
-      background: var(--gradient-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-weight: bold;
-      font-size: 0.9rem;
-    }
-
-    .brand-text {
-      background: var(--gradient-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      transition: opacity var(--transition-normal);
-    }
-
-    .brand-short {
-      display: none;
-      background: var(--gradient-primary);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      font-weight: 700;
-    }
-
-    .burger {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: var(--spacing-xs);
-      z-index: calc(var(--z-navbar) + 2);
-    }
-
-    .burger span {
-      width: 28px;
-      height: 3px;
-      background: var(--primary);
-      border-radius: 3px;
-      transition: all var(--transition-normal);
-    }
-
-    .burger.active span:nth-child(1) {
-      transform: rotate(45deg) translate(8px, 8px);
-    }
-
-    .burger.active span:nth-child(2) {
-      opacity: 0;
-    }
-
-    .burger.active span:nth-child(3) {
-      transform: rotate(-45deg) translate(8px, -8px);
-    }
-
-    .nav-menu {
-      display: flex;
-      list-style: none;
-      align-items: center;
-      gap: var(--spacing-xs);
-    }
-
-    .nav-item {
-      position: relative;
-    }
-
-    .nav-link {
-      display: block;
-      padding: var(--spacing-xs) var(--spacing-sm);
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.95rem;
-      transition: all var(--transition-fast);
-      cursor: pointer;
-      border-radius: 6px;
-    }
-
-    .nav-link:hover {
-      background: var(--light);
-      color: var(--accent);
-    }
-
-    .nav-dropdown {
-      position: absolute;
-      top: calc(100% + 10px);
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
       left: 0;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 10px 40px rgba(26, 47, 26, 0.15);
-      min-width: 240px;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-10px);
-      transition: all var(--transition-normal);
-      overflow: hidden;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.03;
+      background-image: 
+        linear-gradient(0deg, transparent 24%, rgba(47, 107, 47, 0.5) 25%, rgba(47, 107, 47, 0.5) 26%, transparent 27%, transparent 74%, rgba(47, 107, 47, 0.5) 75%, rgba(47, 107, 47, 0.5) 76%, transparent 77%, transparent),
+        linear-gradient(90deg, transparent 24%, rgba(47, 107, 47, 0.5) 25%, rgba(47, 107, 47, 0.5) 26%, transparent 27%, transparent 74%, rgba(47, 107, 47, 0.5) 75%, rgba(47, 107, 47, 0.5) 76%, transparent 77%, transparent);
+      background-size: 80px 80px;
     }
 
-    .nav-item:hover .nav-dropdown {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-    .nav-dropdown-item {
-      display: block;
-      padding: var(--spacing-sm) var(--spacing-md);
-      color: var(--dark-text);
-      text-decoration: none;
-      transition: all var(--transition-fast);
-      border-left: 3px solid transparent;
-    }
-
-    .nav-dropdown-item:hover {
-      background: var(--light);
-      border-left-color: var(--accent);
-      padding-left: calc(var(--spacing-md) + 8px);
-    }
-
-    /* ============================================
-       RESPONSIVE DESIGN - VERSION SANS SCROLL
-       ============================================ */
-    @media (max-width: 1024px) {
-      .nav-container {
-        padding: 0 var(--spacing-sm);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav-container {
-        height: 70px;
-      }
-
-      .burger {
-        display: flex;
-      }
-
-      .nav-menu {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 100%;
-        max-width: 100%;
-        height: 100vh;
-        background: white;
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 100px var(--spacing-md) var(--spacing-md);
-        box-shadow: -5px 0 20px rgba(26, 47, 26, 0.1);
-        transition: right var(--transition-normal);
-        overflow-y: auto;
-        /* Hauteur fixe sans défilement */
-        height: 100vh;
-        overflow-y: hidden;
-      }
-
-      .nav-menu.active {
-        right: 0;
-      }
-
-      .nav-item {
-        width: 100%;
-        border-bottom: 1px solid var(--light);
-      }
-
-      .nav-dropdown {
-        position: static;
-        opacity: 1;
-        visibility: visible;
-        transform: none;
-        box-shadow: none;
-        margin-top: var(--spacing-xs);
-        margin-bottom: var(--spacing-sm);
-        display: none;
-        /* Pas de défilement dans les dropdowns */
-        max-height: none;
-        overflow-y: visible;
-      }
-
-      .nav-item.active .nav-dropdown {
-        display: block;
-      }
-
-      /* Changement du nom de marque en A2S sur mobile */
-      .brand-text {
-        display: none;
-      }
-      
-      .brand-short {
-        display: inline;
-      }
-      
-      .brand-logo {
-        width: 35px;
-        height: 35px;
-        font-size: 0.8rem;
-      }
-
-      /* Ajustement du contenu du menu pour éviter le défilement */
-      .nav-menu {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-      }
-
-      .nav-item {
-        flex-shrink: 0;
-      }
-
-      .nav-dropdown {
-        max-height: none;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .nav-brand {
-        font-size: 0.9rem;
-      }
-      
-      .nav-menu {
-        padding: 90px var(--spacing-sm) var(--spacing-sm);
-      }
-    }
-
-    /* ============================================
-       ADAPTATION POUR LA PAGE
-       ============================================ */
-    body {
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      align-items: stretch;
-      justify-content: flex-start;
-      /* Colle le footer au bas de la fenêtre */
-      padding-bottom: 0;
-    }
-
+    /* MAIN */
     main {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative;
+      z-index: 1;
     }
 
     .container {
-      display: block;
-      min-height: 0;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 24px;
     }
 
-    /* Réduction des marges latérales sur très petits écrans */
-    @media (max-width: 480px) {
-      body {
-        padding-left: 8px;
-        padding-right: 8px;
+    /* PRESIDENT CARD */
+    .president-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border-light);
+      border-radius: 32px;
+      padding: 64px 48px;
+      box-shadow: var(--shadow-2xl);
+      transition: all var(--transition-normal);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .president-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(47, 107, 47, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .president-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* HEADER */
+    .president-header {
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .president-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--color-accent);
+      box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.1);
+      margin-bottom: 24px;
+      transition: transform var(--transition-normal);
+    }
+
+    .president-photo:hover {
+      transform: scale(1.05);
+    }
+
+    .president-name {
+      font-family: var(--font-family-display);
+      font-size: clamp(32px, 6vw, 48px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 50%, var(--color-primary-light) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .president-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .president-tagline {
+      font-family: var(--font-family-signature);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-accent);
+      font-style: italic;
+      margin: 16px 0 0;
+    }
+
+    /* MESSAGE SECTION */
+    .president-message {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 48px;
+    }
+
+    .message-lead {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.8;
+      color: var(--color-primary);
+      margin-bottom: 28px;
+      padding: 24px;
+      background: linear-gradient(135deg, rgba(47, 107, 47, 0.05) 0%, rgba(212, 175, 55, 0.03) 100%);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 8px;
+      transition: all var(--transition-normal);
+    }
+
+    .message-lead:hover {
+      background: linear-gradient(135deg, rgba(47, 107, 47, 0.08) 0%, rgba(212, 175, 55, 0.05) 100%);
+      transform: translateX(4px);
+    }
+
+    .message-paragraph {
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      margin-bottom: 20px;
+      transition: color var(--transition-fast);
+    }
+
+    .message-paragraph strong {
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    .message-quote {
+      font-family: var(--font-family-display);
+      font-size: 22px;
+      font-style: italic;
+      font-weight: 700;
+      line-height: 1.8;
+      color: var(--color-primary);
+      margin: 32px 0;
+      padding: 32px 24px;
+      border-left: 4px solid var(--color-accent);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.03) 100%);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .message-quote::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 10px;
+      font-size: 72px;
+      color: var(--color-accent);
+      opacity: 0.3;
+      font-weight: 800;
+    }
+
+    /* SIGNATURE */
+    .president-signature {
+      border-top: 2px solid var(--color-border-light);
+      padding-top: 32px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      margin-top: 48px;
+    }
+
+    .signature-name {
+      font-family: var(--font-family-signature);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+      letter-spacing: 1px;
+    }
+
+    .signature-role {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .container {
+        padding: 48px 20px;
+      }
+
+      .president-card {
+        padding: 40px 28px;
+        border-radius: 24px;
+      }
+
+      .president-name {
+        font-size: clamp(28px, 8vw, 40px);
+      }
+
+      .president-title {
+        font-size: 16px;
+      }
+
+      .message-lead {
+        font-size: 16px;
+        padding: 20px;
+      }
+
+      .message-paragraph {
+        font-size: 15px;
+      }
+
+      .message-quote {
+        font-size: 20px;
+        padding: 24px 20px;
+        margin: 24px 0;
+      }
+
+      .signature-name {
+        font-size: 40px;
+      }
+
+      .president-photo {
+        width: 160px;
+        height: 160px;
       }
     }
 
-.footer-greenblack {
-      /* Dégradé vert -> noir basé sur la charte */
-      background: linear-gradient(135deg, var(--brand, #2f6b2f) 0%, #0a0a0a 100%);
-      color: #f4f8f6;
-      font-family: system-ui, sans-serif;
-      border-top: 2px solid rgba(255,255,255,0.1);
-      /* S'assure que le footer se place en bas lorsque le contenu est court */
-      margin-top: auto;
-      width: 100%;
-    }
-    .footer-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    /* Haut : logo + liens */
-    .footer-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .footer-brand .brand-logo {
-      width: 38px;
-      height: 38px;
-      object-fit: contain;
-      border-radius: 6px;
-    }
-    .brand-name {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: .5px;
-    }
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-    }
-    .footer-links a {
-      color: #e3f8e8;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
-    .footer-links a:hover { color: #fff; }
-    /* Bas : réseaux + légende */
-    .footer-bottom {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      border-top: 1px solid rgba(255,255,255,0.15);
-      padding-top: 10px;
-    }
-    .social { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .social a {
-      display: inline-grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-    .social a:hover { background: rgba(255,255,255,0.3); transform: translateY(-2px); }
-    .social svg { width: 18px; height: 18px; fill: white; }
-    .footer-bottom small { color: #d8e8d9; font-size: 0.85rem; }
-    /* Responsive */
-    @media (max-width: 600px) {
-      .footer-links { justify-content: center; }
-      .footer-top { flex-direction: column; text-align: center; }
+    @media (max-width: 480px) {
+      .container {
+        padding: 32px 16px;
+      }
+
+      .president-card {
+        padding: 32px 20px;
+        border-radius: 16px;
+      }
+
+      .president-header {
+        margin-bottom: 36px;
+      }
+
+      .president-name {
+        font-size: clamp(24px, 10vw, 32px);
+      }
+
+      .president-title {
+        font-size: 14px;
+      }
+
+      .president-tagline {
+        font-size: 18px;
+      }
+
+      .message-lead {
+        font-size: 15px;
+        padding: 16px;
+        margin-bottom: 20px;
+      }
+
+      .message-paragraph {
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+
+      .message-quote {
+        font-size: 18px;
+        padding: 20px 16px;
+        margin: 20px 0;
+      }
+
+      .message-quote::before {
+        font-size: 48px;
+        top: -10px;
+      }
+
+      .signature-name {
+        font-size: 32px;
+      }
+
+      .signature-role {
+        font-size: 12px;
+      }
+
+      .president-photo {
+        width: 140px;
+        height: 140px;
+      }
     }
 
+    /* ACCESSIBILITY */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* DARK MODE */
+    @media (prefers-color-scheme: dark) {
+      .president-card {
+        border-color: var(--color-border);
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+
+      .message-lead {
+        background: linear-gradient(135deg, rgba(47, 107, 47, 0.15) 0%, rgba(212, 175, 55, 0.08) 100%);
+      }
+
+      .message-quote {
+        background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(212, 175, 55, 0.08) 100%);
+      }
+    }
+
+    /* PRINT STYLES */
+    @media print {
+      body::before,
+      body::after {
+        display: none;
+      }
+
+      .president-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+
+    /* SMOOTH INTERACTIONS */
+    a {
+      color: var(--color-primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color var(--transition-fast);
+      position: relative;
+    }
+
+    a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--color-primary);
+      transition: width var(--transition-normal);
+    }
+
+    a:hover {
+      color: var(--color-primary-light);
+    }
+
+    a:hover::after {
+      width: 100%;
+    }
+
+    /* FOCUS STATES */
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }

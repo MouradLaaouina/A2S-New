@@ -1,226 +1,93 @@
 <!DOCTYPE html>
 <html lang="fr" data-theme="light">
 <head>
-    <script src="../js/theme.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nos Gammes - Alliance Synergie Santé. Découvrez nos marques exclusives D-CAP et D-WHITE">
     <title>Nos Gammes - A2S</title>
-    <!-- Navbar styles (added) -->
-    
-    
-  <link rel="stylesheet" href="../css/marque-propre-a2s.css">
-  <script src="../js/marque-propre-a2s.js" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="/js/marque-propre-a2s.js" defer></script>
+    <link rel="stylesheet" href="/css/marque-propre-a2s.css">
+    <link rel="stylesheet" href="/css/navbar.css">
+  <style>
+        /* Style de base pour votre contenu */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* IMPORTANT : Ajouter padding-top pour compenser la navbar fixe */
+      padding-top: 80px;
+    }
+  </style>
 </head>
+
 <body>
-    <nav class="nav">
-      <div class="nav__bar">
-        <a href="../accueil.html" class="brand">
-          <div class="brand__logo-wrap">
-            <img src="../images/logo principal.png" alt="" class="brand__logo">
-          </div>
-          <span class="brand__name">ALLIANCE SYNERGIE SANTÉ</span>
-        </a>
+<nav class="navbar" aria-label="Navigation principale">
+    <div class="nav-container">
+      <a href="/home/accueil.html" class="logo-section">
+        
+        <img src="/images/A2S Logo 2.png" alt="Logo Alliance Synergie Santé" class="logo-img">
+        
+        <span class="logo-text">ALLIANCE SYNERGIE SANTÉ</span>
+      </a>
 
-        <ul class="nav__menu">
-          <li class="nav__item">
-            <button class="nav__btn" aria-expanded="false">
-              <span>Entreprise</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown">
-              <a href="../pages/mot-president.html">
-                <span class="dropdown-icon">👤</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Mot du président</div>
-                  <div class="dropdown-desc">Notre vision et engagement</div>
-                </div>
-              </a>
-              <a href="../pages/historique.html">
-                <span class="dropdown-icon">🕘</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Historique</div>
-                  <div class="dropdown-desc">Notre parcours</div>
-                </div>
-              </a>
-              <a href="../pages/organigrame.html">
-                <span class="dropdown-icon">🗂️</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Organigramme</div>
-                  <div class="dropdown-desc">Structure organisationnelle</div>
-                </div>
-              </a>
-              <a href="../pages/chaine-de-valeurs.html">
-                <span class="dropdown-icon">🔗</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Chaîne de valeurs</div>
-                  <div class="dropdown-desc">Notre écosystème</div>
-                </div>
-              </a>
-            </div>
-          </li>
+      <button class="mobile-toggle" aria-label="Menu mobile">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-          <li class="nav__item">
-            <button class="nav__btn" aria-expanded="false">
-              <span>Stratégie</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown">
-              <a href="../pages/vision-afrique.html">
-                <span class="dropdown-icon">🌍</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Vision pour l'Afrique</div>
-                  <div class="dropdown-desc">Notre stratégie</div>
-                </div>
-              </a>
-            </div>
-          </li>
+      <ul class="nav-menu">
+        <li class="nav-item dropdown">
+          <button class="dropdown-toggle">Entreprise</button>
+          <ul class="dropdown-menu">
+            <li><a href="/pages/mot-president.html">Mot du président</a></li>
+            <li><a href="/pages/historique.html">Historique</a></li>
+            <li><a href="/pages/organigrame.html">Organigramme</a></li>
+            <li><a href="/pages/chaine-de-valeurs.html">Chaîne de valeurs</a></li>
+          </ul>
+        </li>
 
-          <li class="nav__item">
-            <button class="nav__btn" aria-expanded="false">
-              <span>Gammes</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown">
-              <a href="../pages/marque-propre-A2S.html">
-                <span class="dropdown-icon">⭐</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Marque propre A2S</div>
-                  <div class="dropdown-desc">Nos créations</div>
-                </div>
-              </a>
-              <a href="../pages/marque-partenaire.html">
-                <span class="dropdown-icon">🤝</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Marques partenaires</div>
-                  <div class="dropdown-desc">Nos partenaires</div>
-                </div>
-              </a>
-            </div>
-          </li>
+        <li class="nav-item dropdown">
+          <button class="dropdown-toggle">Stratégie</button>
+          <ul class="dropdown-menu">
+            <li><a href="/pages/vision-afrique.html">Vision pour l'Afrique</a></li>
+          </ul>
+        </li>
 
-          <!-- NOUVEAU : Partenariats (avant Médias) -->
-          <li class="nav__item">
-            <button class="nav__btn" aria-expanded="false">
-              <span>Partenariats</span>
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-            <div class="dropdown">
-              <a href="../pages/ambassadeur.html">
-                <span class="dropdown-icon">🏅</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Ambassadeur</div>
-                  <div class="dropdown-desc">Rejoindre le programme</div>
-                </div>
-              </a>
-              <a href="../pages/espace-pro.html">
-                <span class="dropdown-icon">🧩</span>
-                <div class="dropdown-content">
-                  <div class="dropdown-title">Espace Pro</div>
-                  <div class="dropdown-desc">Ressources partenaires</div>
-                </div>
-              </a>
-            </div>
-          </li>
-          <!-- /NOUVEAU -->
+        <li class="nav-item dropdown">
+          <button class="dropdown-toggle">Gammes</button>
+          <ul class="dropdown-menu">
+            <li><a href="/pages/marque-propre-A2S.html">Marque propre A2S</a></li>
+            <li><a href="/pages/marque-partenaire.html">Marques partenaires</a></li>
+          </ul>
+        </li>
 
-          <li class="nav__item">
-            <a href="../pages/mediatheque.html" class="nav__link">Médiathèque</a>
-          </li>
+        <li class="nav-item dropdown">
+          <button class="dropdown-toggle">Partenariats</button>
+          <ul class="dropdown-menu">
+            <li><a href="/pages/ambassadeur.html">Ambassadeur</a></li>
+            <li><a href="/pages/espace-pro.html">Espace Pro</a></li>
+          </ul>
+        </li>
 
-          <li class="nav__item">
-            <a href="../pages/carrieres.html" class="nav__link">Carrières</a>
-          </li>
+        <li class="nav-item">
+          <a href="/pages/mediatheque.html" class="nav-link">Médiathèque</a>
+        </li>
 
-          <li class="nav__item">
-            <a href="../pages/contact.html" class="nav__link nav__link--cta">Contact</a>
-          </li>
-        </ul>
+        <li class="nav-item">
+          <a href="/pages/carrieres.html" class="nav-link">Carrières</a>
+        </li>
 
-        <div class="nav__tools">
-          
-          <button id="burger" class="burger" aria-label="Menu" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
-        </div>
-      </div>
-    </nav>
-
-    <!-- Mobile Panel -->
-    <div id="panel" class="panel" hidden>
-      <div>
-        <div class="panel__section" aria-expanded="false">
-          <button class="panel__trigger">
-            <span>Entreprise</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="panel__content">
-            <a href="../pages/mot-president.html"><span class="dropdown-icon">👤</span><div class="dropdown-content"><div class="dropdown-title">Mot du président</div><div class="dropdown-desc">Notre vision et engagement</div></div></a>
-            <a href="../pages/historique.html"><span class="dropdown-icon">🕘</span><div class="dropdown-content"><div class="dropdown-title">Historique</div><div class="dropdown-desc">Notre parcours</div></div></a>
-            <a href="../pages/organigramme.html"><span class="dropdown-icon">🗂️</span><div class="dropdown-content"><div class="dropdown-title">Organigramme</div><div class="dropdown-desc">Structure organisationnelle</div></div></a>
-            <a href="../pages/chaine-de-valeurs.html"><span class="dropdown-icon">🔗</span><div class="dropdown-content"><div class="dropdown-title">Chaîne de valeurs</div><div class="dropdown-desc">Notre écosystème</div></div></a>
-          </div>
-        </div>
-
-        <div class="panel__section" aria-expanded="false">
-          <button class="panel__trigger">
-            <span>Stratégie</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="panel__content">
-            <a href="../pages/vision-afrique.html"><span class="dropdown-icon">🌍</span><div class="dropdown-content"><div class="dropdown-title">Vision pour l'Afrique</div><div class="dropdown-desc">Notre stratégie</div></div></a>
-          </div>
-        </div>
-
-        <div class="panel__section" aria-expanded="false">
-          <button class="panel__trigger">
-            <span>Gammes</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="panel__content">
-            <a href="../pages/marque-propre-A2S.html"><span class="dropdown-icon">⭐</span><div class="dropdown-content"><div class="dropdown-title">Marque propre A2S</div><div class="dropdown-desc">Nos créations</div></div></a>
-            <a href="../pages/marque-partenaire.html"><span class="dropdown-icon">🤝</span><div class="dropdown-content"><div class="dropdown-title">Marques partenaires</div><div class="dropdown-desc">Nos partenaires</div></div></a>
-          </div>
-        </div>
-
-        <!-- NOUVEAU : Section Partenariats AVANT Médias -->
-        <div class="panel__section" aria-expanded="false">
-          <button class="panel__trigger">
-            <span>Partenariats</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="panel__content">
-            <a href="../pages/Ambassadeur.html">
-              <span class="dropdown-icon">🏅</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Ambassadeur</div>
-                <div class="dropdown-desc">Rejoindre le programme</div>
-              </div>
-            </a>
-            <a href="../pages/Espace-pro.html">
-              <span class="dropdown-icon">🧩</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Espace Pro</div>
-                <div class="dropdown-desc">Ressources partenaires</div>
-              </div>
-            </a>
-          </div>
-        </div>
-        <!-- /NOUVEAU -->
-
-        <a href="../pages/mediatheque.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;">
-          <span>Médiathèque</span>
-        </a>
-
-        <a href="../pages/carrieres.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;">
-          <span>Carrières</span>
-        </a>
-
-        <a href="../pages/contact.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;background:var(--color-primary);color:white;border-color:var(--color-primary);">
-          <span>Contact</span>
-        </a>
-      </div>
+        <li class="nav-item">
+          <a href="/pages/contact.html" class="nav-link">Contact</a>
+        </li>
+      </ul>
     </div>
-    <!-- Scroll Progress Bar -->
+  </nav>
     <div class="scroll-progress" id="scrollProgress"></div>
 
     <!-- Hero Section -->
@@ -230,12 +97,7 @@
         <div class="hero-content">
             <h1 class="hero-title">Nos Gammes</h1>
             <p class="hero-subtitle">Découvrez nos marques exclusives développées avec une expertise scientifique pour des résultats visibles et durables.</p>
-            <div class="hero-indicator">
-                <span>✨</span>
-                <span>Explorez nos collections premium</span>
-            </div>
         </div>
-        <div class="scroll-icon"></div>
     </section>
 
     <!-- Main Content -->
@@ -244,7 +106,7 @@
         <div class="details-section" id="detailsSection">
             <div class="details-header">
                 <h2 class="details-title" id="detailsTitle"></h2>
-                <button class="close-btn" id="closeDetails" aria-label="Close details">✕</button>
+                <button class="close-btn" id="closeDetails" aria-label="Fermer les détails">✕</button>
             </div>
             <div class="details-content">
                 <p class="details-description" id="detailsDescription"></p>
@@ -259,7 +121,7 @@
             <article class="gamme-card" data-gamme="dcap">
                 <div class="gamme-header">
                     <div class="gamme-logo-container">
-                        <img src="../images/11.png" alt="D-CAP Logo" class="gamme-logo">
+                        <img src="../images/11.png" alt="D-CAP Logo" class="gamme-logo" loading="lazy" decoding="async">
                         <div class="gamme-title-group">
                             <h2 class="gamme-name">DCAP</h2>
                             <p class="gamme-country"><span class="gamme-flag">🇲🇦</span> A2S-Maroc</p>
@@ -267,10 +129,7 @@
                     </div>
                 </div>
                 <div class="gamme-body">
-                    <p class="gamme-description">La gamme DCap est conçue pour sublimer chaque type de 
-                      chevelure grâce à des soins personnalisés issus d’un diagnostic capillaire précis. 
-                      Alliant expertise, naturalité et performance, nos formules redonnent force, santé et 
-                      éclat aux cheveux, jour après jour.</p>
+                    <p class="gamme-description">La gamme DCap est conçue pour sublimer chaque type de chevelure grâce à des soins personnalisés issus d'un diagnostic capillaire précis. Alliant expertise, naturalité et performance, nos formules redonnent force, santé et éclat aux cheveux, jour après jour.</p>
                     <div class="gamme-actions">
                         <button class="btn btn-primary" onclick="showDetails('dcap')">Découvrir la gamme</button>
                     </div>
@@ -281,7 +140,7 @@
             <article class="gamme-card" data-gamme="dwhite">
                 <div class="gamme-header">
                     <div class="gamme-logo-container">
-                        <img src="../images/1.png" alt="D-WHITE Logo" class="gamme-logo">
+                        <img src="../images/1.png" alt="D-WHITE Logo" class="gamme-logo" loading="lazy" decoding="async">
                         <div class="gamme-title-group">
                             <h2 class="gamme-name">DWHITE</h2>
                             <p class="gamme-country"><span class="gamme-flag">🇲🇦</span> A2S-Maroc</p>
@@ -289,9 +148,7 @@
                     </div>
                 </div>
                 <div class="gamme-body">
-                    <p class="gamme-description">Des soins experts qui protègent, hydratent et unifient 
-                      le teint. Leurs textures légères corrigent les taches, ravivent l’éclat naturel 
-                      et assurent une peau équilibrée et lumineuse chaque jour.</p>
+                    <p class="gamme-description">Des soins experts qui protègent, hydratent et unifient le teint. Leurs textures légères corrigent les taches, ravivent l'éclat naturel et assurent une peau équilibrée et lumineuse chaque jour.</p>
                     <div class="gamme-actions">
                         <button class="btn btn-primary" onclick="showDetails('dwhite')">Découvrir la gamme</button>
                     </div>
@@ -300,223 +157,6 @@
         </div>
     </main>
 
-    <script>
-        // Gammes Data
-        const gammesData = {
-            dcap: {
-                name: 'DCAP',
-                description: "Gamme dermocosmétique marocaine spécialisée dans les soins de la peau, offrant des produits pour le traitement des imperfections cutanées, l'hydratation et la protection solaire. Particulièrement adaptée aux peaux méditerranéennes et africaines.",
-                instagram: 'https://www.instagram.com/dcap.maroc.a2s/',
-                store: 'https://d-cap.ma/',
-                produits: [
-                    {
-                        name: 'Shampooing Reactivateur Anti-Chute',
-                        image: '../images/Media/produits/D-Cap/Shampooing Reactivateur Anti-Chute.png',
-                        link: 'https://d-cap.ma/produit/shampooing-reactivateur-anti-chute-d-cap/'
-                    },
-                    {
-                        name: 'Ampoules Anti-Chute',
-                        image: '../images/Media/produits/D-Cap/Ampoules Anti-Chute.png',
-                        link: 'https://d-cap.ma/produit/ampoules-anti-chute-d-cap/'
-                    },
-                    {
-                        name: 'Lotion Spray Anti-Chute',
-                        image: '../images/Media/produits/D-Cap/Lotion Spray Anti-Chute.png',
-                        link: 'https://d-cap.ma/produit/lotion-spray-anti-chute-d-cap/'
-                    }
-                ]
-            },
-            dwhite: {
-                name: 'DWHITE',
-                description: "Gamme dermocosmétique marocaine dédiée à l'éclaircissement et l'uniformisation du teint. Propose des solutions pour traiter les taches pigmentaires, les imperfections et apporter de l'éclat à la peau.",
-                instagram: 'https://www.instagram.com/dwhite.maroc.a2s/',
-                store: 'https://dwhite.ma/',
-                produits: [
-                    {
-                        name: 'Crème Dépigmentante ANTI-TACHES',
-                        image: '../images/Media/produits/D-White/Crème Dépigmentante.png',
-                        link: 'https://dwhite.ma/product/creme-depigmentante/'
-                    },
-                    {
-                        name: 'Crème Solaire invisible',
-                        image: '../images/Media/produits/D-White/Crème Solaire invisible.png',
-                        link: 'https://dwhite.ma/product/creme-solaire-invisible/'
-                    },
-                    {
-                        name: 'Crème Solaire Teintée',
-                        image: '../images/Media/produits/D-White/Crème Solaire Teintée.jpg',
-                        link: 'https://dwhite.ma/product/creme-solaire-teintee/'
-                    },
-                    {
-                        name: 'Crème Solaire Teintée Claire',
-                        image: '../images/Media/produits/D-White/Crème Solaire Teintée Claire.jpg',
-                        link: 'https://dwhite.ma/product/creme-solaire-teintee-claire/'
-                    }
-                ]
-            }
-        };
-
-        // Scroll Progress Bar
-        function updateScrollProgress() {
-            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            const scrolled = (window.scrollY / windowHeight) * 100;
-            document.getElementById('scrollProgress').style.width = scrolled + '%';
-        }
-
-        window.addEventListener('scroll', updateScrollProgress);
-
-        // Theme controlled globally via js/theme.js
-
-        // Show Details Function
-        function showDetails(gammeId) {
-            const gamme = gammesData[gammeId];
-            const detailsSection = document.getElementById('detailsSection');
-            const detailsTitle = document.getElementById('detailsTitle');
-            const detailsDescription = document.getElementById('detailsDescription');
-            const detailsLinks = document.getElementById('detailsLinks');
-            const productsGrid = document.getElementById('productsGrid');
-
-            // Update details content
-            detailsTitle.textContent = gamme.name;
-            detailsDescription.textContent = gamme.description;
-
-            // Update social links
-            detailsLinks.innerHTML = `
-                <a href="${gamme.instagram}" target="_blank" class="btn btn-secondary">
-                    <span>📸</span>
-                    <span>Instagram</span>
-                </a>
-                <a href="${gamme.store}" target="_blank" class="btn btn-primary">
-                    <span>🛒</span>
-                    <span>Boutique en ligne</span>
-                </a>
-            `;
-
-            // Update products grid
-            productsGrid.innerHTML = gamme.produits.map(product => `
-                <article class="product-card">
-                    <div class="product-image-container">
-                        <img src="${product.image}" alt="${product.name}" class="product-image">
-                    </div>
-                    <div class="product-info">
-                        <h3 class="product-name">${product.name}</h3>
-                        <a href="${product.link}" target="_blank" class="product-link">
-                            <span>Voir le produit</span>
-                            <span>→</span>
-                        </a>
-                    </div>
-                </article>
-            `).join('');
-
-            // Show details section
-            detailsSection.classList.add('active');
-
-            // Update active card
-            document.querySelectorAll('.gamme-card').forEach(card => {
-                card.classList.remove('active');
-            });
-            document.querySelector(`[data-gamme="${gammeId}"]`).classList.add('active');
-
-            // Scroll to details
-            setTimeout(() => {
-                detailsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 100);
-        }
-
-        // Close Details
-        document.getElementById('closeDetails').addEventListener('click', () => {
-            const detailsSection = document.getElementById('detailsSection');
-            detailsSection.classList.remove('active');
-            document.querySelectorAll('.gamme-card').forEach(card => {
-                card.classList.remove('active');
-            });
-        });
-
-        // Smooth scroll for internal links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            });
-        });
-    </script>
-
-    <!-- Navbar scripts (added) -->
-    
-    
-    <!-- ===== Footer sophistiqué vert/noir (copié de accueil.html) ===== -->
-    <footer class="footer-greenblack" role="contentinfo">
-      <!-- Sprite SVG (icônes réelles) -->
-      <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-        <defs>
-          <!-- LinkedIn -->
-          <symbol id="i-linkedin" viewBox="0 0 24 24">
-            <path d="M20.45 20.45h-3.56v-5.6c0-1.34-.02-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98v5.69H9.29V9.75h3.41v1.46h.05c.48-.9 1.66-1.85 3.41-1.85 3.65 0 4.33 2.4 4.33 5.52v5.57zM6.16 8.29a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM4.38 20.45h3.56V9.75H4.38v10.7zM22.23 0H1.77C.79 0 0 .79 0 1.77v20.46C0 23.21.79 24 1.77 24h20.46C23.21 24 24 23.21 24 22.23V1.77C24 .79 23.21 0 22.23 0z"/>
-          </symbol>
-          <!-- Facebook -->
-          <symbol id="i-facebook" viewBox="0 0 24 24">
-            <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.35C0 23.407.593 24 1.325 24H12.82v-9.294H9.692V11.01h3.127V8.414c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.794.716-1.794 1.764v2.313h3.587l-.467 3.696h-3.12V24h6.116C23.407 24 24 23.407 24 22.675V1.325C24 .593 23.407 0 22.675 0z"/>
-          </symbol>
-          <!-- Instagram -->
-          <symbol id="i-instagram" viewBox="0 0 24 24">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.056 1.97.24 2.427.401a4.9 4.9 0 0 1 1.77 1.153 4.9 4.9 0 0 1 1.153 1.77c.161.457.345 1.257.401 2.427.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.24 1.97-.401 2.427a4.9 4.9 0 0 1-1.153 1.77 4.9 4.9 0 0 1-1.77 1.153c-.457.161-1.257.345-2.427.401-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.24-2.427-.401a4.9 4.9 0 0 1-1.77-1.153 4.9 4.9 0 0 1-1.153-1.77c-.161-.457-.345-1.257-.401-2.427C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.056-1.17.24-1.97.401-2.427a4.9 4.9 0 0 1 1.153-1.77A4.9 4.9 0 0 1 5.557 1.73c.457-.161 1.257-.345 2.427-.401C9.25 1.27 9.63 1.163 12 1.163zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm7.2-1.443a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/>
-          </symbol>
-          <!-- YouTube -->
-          <symbol id="i-youtube" viewBox="0 0 24 24">
-            <path d="M23.5 6.2a3.06 3.06 0 0 0-2.16-2.16C19.48 3.5 12 3.5 12 3.5s-7.48 0-9.34.54A3.06 3.06 0 0 0 .5 6.2 32.6 32.6 0 0 0 0 12a32.6 32.6 0 0 0 .5 5.8 3.06 3.06 0 0 0 2.16 2.16C4.52 20.5 12 20.5 12 20.5s7.48 0 9.34-.54a3.06 3.06 0 0 0 2.16-2.16A32.6 32.6 0 0 0 24 12a32.6 32.6 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>
-          </symbol>
-          <!-- X -->
-          <symbol id="i-x" viewBox="0 0 24 24">
-            <path d="M18.244 2H21l-6.5 7.43L22.5 22h-6.9l-4.8-6.26L4.4 22H2l7-8L1.8 2h7l4.2 5.54L18.244 2zM17 20h2.1L8.1 4H6z"/>
-          </symbol>
-          <!-- TikTok -->
-          <symbol id="i-tiktok" viewBox="0 0 24 24">
-            <path d="M14.5 3.1v6.4a4.9 4.9 0 1 1-4 4.8V12a2.7 2.7 0 1 0 2.7 2.7V3.1h1.3z"/>
-            <path d="M15.2 3.3a6.9 6.9 0 0 0 5.2 2.1v2.3a8.9 8.9 0 0 1-5.2-1.8V3.3z"/>
-          </symbol>
-        </defs>
-      </svg>
-
-      <div class="footer-container">
-        <!-- Haut : logo + nom + navigation -->
-        <div class="footer-top">
-          <div class="footer-brand">
-            <img src="../images/logo principal.png" alt="ALLIANCE SYNERGIE SANTÉ" class="brand-logo">
-            <span class="brand-name">ALLIANCE SYNERGIE SANTÉ</span>
-          </div>
-          <nav class="footer-links" aria-label="Liens du site">
-            <a href="../accueil.html">Accueil</a>
-            <a href="../pages/chaine-de-valeurs.html">Chaîne de valeurs</a>
-            <a href="../pages/marque-propre-A2S.html">Marques propre A2S</a>
-            <a href="../pages/marque-partenaire.html">Marques partenaires</a>
-            <a href="../pages/mediatheque.html">Médiathèque</a>
-            <a href="../pages/Ambassadeur.html">Influenceurs</a>
-            <a href="../pages/Espace-pro.html">Espace Pro</a>
-            <a href="../pages/carrieres.html">Carrières</a>
-            <a href="../pages/contact.html">Contact</a>
-          </nav>
-        </div>
-        <!-- Bas : Réseaux + Copyright -->
-        <div class="footer-bottom">
-          <nav class="social" aria-label="Réseaux sociaux">
-            <a href="https://www.linkedin.com/company/a2smaroc" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
-            <a href="https://www.facebook.com/alliancesynergiesanteofficiel" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
-            <a href="https://www.instagram.com/a2s.maroc.officiel" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
-            <a href="https://www.youtube.com/c/AllianceSynergieSant%C3%A9" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
-            <a href="https://x.com/A2sSante" aria-label="X (Twitter)"><svg><use href="#i-x"/></svg></a>
-            <a href="https://www.tiktok.com/@a2s.officiel" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
-          </nav>
-          <small>© <span id="year"></span> ALLIANCE SYNERGIE SANTÉ — Tous droits réservés.</small>
-        </div>
-      </div>
-    </footer>
-
-    
-
-    
 
 </body>
 </html>

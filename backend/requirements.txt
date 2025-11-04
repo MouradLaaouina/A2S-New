@@ -1,0 +1,19 @@
+# Backend Flask - Dépendances Python
+# Installation: pip install -r requirements.txt
+
+# Framework principal
+Flask==3.0.0
+
+# Extensions Flask
+flask-cors==4.0.0        # CORS support pour cross-origin requests
+flask-mail==0.9.1        # Email support
+flask-limiter==3.5.0     # Rate limiting pour protection anti-spam
+
+# Serveur WSGI pour production
+gunicorn==21.2.0
+
+# Variables d'environnement
+python-dotenv==1.0.0
+
+# Optionnel mais recommandé
+Werkzeug==3.0.1          # Utilities WSGI

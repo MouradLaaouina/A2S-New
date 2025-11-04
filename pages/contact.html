@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr" data-theme="light">
 <head>
-  <script src="../js/theme.js" defer></script>
-  <!-- Navbar styles (added) -->
+  <!-- <script src="../js/theme.js" defer></script> --> <!-- Supprimé car lié à la navbar -->
   
   <meta charset="UTF-8">
   <title>Contact ultra dynamique</title>
@@ -11,220 +10,859 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ================================================ */
+/* CSS pour CONTACT */
+/* ================================================ */
+
+/* Design System - variables utilisées (conservées pour le contenu principal) */
+  :root {
+    --color-white: #fff;
+    --brand: #58b840;
+    --brand-rgb: 88, 184, 64;
+
+    --color-cream-50: #fcfcf9;
+    --color-cream-100: #fffffd;
+    --color-slate-500: #626c71;
+    --color-slate-900: #13343b;
+    --color-brown-600-rgb: 94, 82, 64;
+
+    --color-background: var(--color-cream-50);
+    --color-surface: var(--color-cream-100);
+    --color-text: var(--color-slate-900);
+    --color-text-secondary: var(--color-slate-500);
+    --color-primary: var(--brand);
+
+    --nav-surface: rgba(255, 255, 255, 0.85);
+    --nav-border: rgba(var(--brand-rgb), 0.28);
+    --nav-chip: rgba(0, 0, 0, 0.04);
+
+    --radius-full: 9999px;
+    --radius-2xl: 20px;
+
+    --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-size-sm: 12px;
+
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-background: #1f2121;
+      --color-surface: #262828;
+      --color-text: #f5f5f5;
+      --color-text-secondary: rgba(245, 245, 245, 0.7);
+      --nav-surface: rgba(26, 26, 26, 0.85);
+      --nav-border: rgba(var(--brand-rgb), 0.35);
+      --nav-chip: rgba(255, 255, 255, 0.06);
+    }
+  }
+
+  [data-theme="dark"] {
+    --color-background: #1f2121;
+    --color-surface: #262828;
+    --color-text: #f5f5f5;
+    --color-text-secondary: rgba(245, 245, 245, 0.7);
+    --nav-surface: rgba(26, 26, 26, 0.85);
+    --nav-border: rgba(var(--brand-rgb), 0.35);
+    --nav-chip: rgba(255, 255, 255, 0.06);
+  }
+
+  [data-theme="light"] {
+    --color-background: var(--color-cream-50);
+    --color-surface: var(--color-cream-100);
+    --color-text: var(--color-slate-900);
+    --color-text-secondary: var(--color-slate-500);
+    --nav-surface: rgba(255, 255, 255, 0.85);
+    --nav-border: rgba(var(--brand-rgb), 0.28);
+    --nav-chip: rgba(0, 0, 0, 0.04);
+  }
+
+  /* body { padding-top: var(--nav-h, 72px); } -- Supprimé */
+
+  /* Tous les styles de .nav, .nav__bar, .brand, .dropdown, .panel, .burger, etc. ont été supprimés */
+
+
+/* Revolutionary Design System (Styles du contenu principal - CONSERVÉS) */
+    :root {
+      /* Premium Color Palette */
+      --glass-white: rgba(255, 255, 255, 0.85);
+      --glass-white-soft: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.25);
+      --glass-shadow: rgba(0, 0, 0, 0.08);
+      --glass-glow: rgba(16, 157, 59, 0.15);
+      
+      --neo-primary: #10b146;
+      --neo-primary-light: #19d55a;
+      --neo-primary-dark: #0d8a37;
+      --neo-accent: #0ea5e9;
+      --neo-purple: #a855f7;
+      --neo-amber: #f59e0b;
+      
+      /* Glassmorphic Gradients */
+      --gradient-wa: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 50%, #86efac 100%);
+      --gradient-email: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 50%, #93c5fd 100%);
+      --gradient-tg: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 50%, #a5b4fc 100%);
+      
+      /* Ambient Backgrounds */
+      --ambient-wa: radial-gradient(ellipse at top, rgba(220, 252, 231, 0.4), transparent 70%), 
+                      radial-gradient(ellipse at bottom right, rgba(134, 239, 172, 0.3), transparent 70%);
+      --ambient-email: radial-gradient(ellipse at top, rgba(219, 234, 254, 0.4), transparent 70%), 
+                           radial-gradient(ellipse at bottom left, rgba(147, 197, 253, 0.3), transparent 70%);
+      --ambient-tg: radial-gradient(ellipse at top right, rgba(224, 231, 255, 0.4), transparent 70%), 
+                      radial-gradient(ellipse at bottom, rgba(165, 180, 252, 0.3), transparent 70%);
+      
+      /* Neo-Shadows */
+      --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-float: 0 20px 60px rgba(16, 157, 59, 0.12), 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-hover: 0 24px 70px rgba(16, 157, 59, 0.18), 0 10px 30px rgba(0, 0, 0, 0.1);
+      --shadow-inset-glass: inset 0 1px 1px rgba(255, 255, 255, 0.8), inset 0 -1px 1px rgba(0, 0, 0, 0.03);
+      
+      /* Premium Typography */
+      --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-size-base: 15px;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 600;
+      --font-weight-bold: 700;
+      --font-weight-black: 800;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.6;
+      --letter-spacing-tight: -0.02em;
+      --letter-spacing-wide: 0.02em;
+      
+      /* Fluid Spacing */
+      --space-2: 2px;
+      --space-4: 4px;
+      --space-6: 6px;
+      --space-8: 8px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+      --space-40: 40px;
+      --space-48: 48px;
+      
+      /* Morphing Radius */
+      --radius-sm: 12px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-2xl: 40px;
+      --radius-full: 9999px;
+      
+      /* Advanced Animations */
+      --duration-instant: 0.12s;
+      --duration-fast: 0.2s;
+      --duration-normal: 0.35s;
+      --duration-slow: 0.55s;
+      --duration-slower: 0.8s;
+      
+      --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
+      
+      /* 3D Perspective */
+      --perspective: 1200px;
+      --rotate-card: rotateX(2deg) rotateY(-2deg);
+    }
+    
+    /* Dark Mode Enhancement */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --glass-white: rgba(30, 30, 35, 0.85);
+        --glass-white-soft: rgba(40, 40, 45, 0.75);
+        --glass-border: rgba(255, 255, 255, 0.1);
+        --glass-shadow: rgba(0, 0, 0, 0.3);
+        
+        --gradient-wa: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+        --gradient-email: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
+        --gradient-tg: linear-gradient(135deg, #4338ca 0%, #4f46e5 50%, #6366f1 100%);
+        
+        --ambient-wa: radial-gradient(ellipse at top, rgba(6, 78, 59, 0.3), transparent 70%), 
+                        radial-gradient(ellipse at bottom right, rgba(4, 120, 87, 0.2), transparent 70%);
+        --ambient-email: radial-gradient(ellipse at top, rgba(30, 58, 138, 0.3), transparent 70%), 
+                             radial-gradient(ellipse at bottom left, rgba(37, 99, 235, 0.2), transparent 70%);
+        --ambient-tg: radial-gradient(ellipse at top right, rgba(67, 56, 202, 0.3), transparent 70%), 
+                        radial-gradient(ellipse at bottom, rgba(99, 102, 241, 0.2), transparent 70%);
+      }
+    }
+    
+    /* Revolutionary Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      min-height: 100vh; /* Conservé pour le centrage vertical */
+      /* height: 100vh; */ /* Ajouté pour le non-défilement */
+      /* overflow: hidden; */ /* Ajouté pour le non-défilement */
+      font-family: var(--font-family-base);
+      background: #f8fafb;
+      color: #1e293b;
+      line-height: var(--line-height-normal);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      position: relative;
+    }
+    
+    /* Animated Background Gradient */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--ambient-wa);
+      z-index: -1;
+      transition: background var(--duration-slower) var(--ease-smooth);
+      animation: ambientPulse 8s ease-in-out infinite;
+    }
+    
+    @keyframes ambientPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+    
+    body[data-mode="email"]::before {
+      background: var(--ambient-email);
+    }
+    
+    body[data-mode="tg"]::before {
+      background: var(--ambient-tg);
+    }
+    
+    /* Floating Particles */
+    body::after {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 50%);
+      z-index: -1;
+      animation: particlesFloat 25s linear infinite;
+    }
+    
+    @keyframes particlesFloat {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(5%, 5%) rotate(360deg); }
+    }
+    
+    /* Levitating Container */
+    main {
+      max-width: 480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-48) var(--space-16);
+      min-height: 100vh; /* Clé pour le centrage vertical */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: var(--perspective);
+    }
+    
+    /* Glassmorphic Floating Card */
+    .contact-box {
+      position: relative;
+      width: 100%;
+      background: var(--glass-white);
+      backdrop-filter: blur(40px) saturate(180%);
+      -webkit-backdrop-filter: blur(40px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-40) var(--space-32);
+      box-shadow: var(--shadow-float);
+      transform: translateZ(20px) var(--rotate-card);
+      transition: transform var(--duration-normal) var(--ease-smooth),
+                  box-shadow var(--duration-normal) var(--ease-smooth),
+                  background var(--duration-slower) var(--ease-smooth);
+      animation: cardMaterialize 1s var(--ease-out-expo) backwards;
+      will-change: transform;
+    }
+    
+    @keyframes cardMaterialize {
+      0% {
+        opacity: 0;
+        transform: translateZ(-100px) translateY(60px) scale(0.9) rotateX(20deg);
+        filter: blur(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateZ(20px) var(--rotate-card);
+        filter: blur(0);
+      }
+    }
+    
+    .contact-box:hover {
+      transform: translateZ(30px) rotateX(0deg) rotateY(0deg) scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+    
+    /* Glass Shine Effect */
+    .contact-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.6s var(--ease-smooth);
+    }
+    
+    .contact-box:hover::before {
+      left: 100%;
+    }
+    
+    /* Glow Border Animation */
+    .contact-box::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      background: linear-gradient(45deg, 
+        transparent 0%, 
+        var(--glass-glow) 50%, 
+        transparent 100%);
+      border-radius: var(--radius-2xl);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity var(--duration-normal);
+    }
+    
+    .contact-box:hover::after {
+      opacity: 1;
+      animation: borderFlow 3s linear infinite;
+    }
+    
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    
+    /* Typewriter Welcome */
+    .welcome-bubble {
+      display: inline-block;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(5, 150, 105, 0.08));
+      color: #047857;
+      border-radius: var(--radius-full);
+      padding: var(--space-12) var(--space-24);
+      margin-bottom: var(--space-24);
+      font-size: 0.95em;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--letter-spacing-wide);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+      animation: typewriterBubble 0.8s var(--ease-out-expo) backwards;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    @keyframes typewriterBubble {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.9);
+        filter: blur(8px);
+      }
+      60% {
+        transform: translateY(0) scale(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    
+    .welcome-bubble::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      animation: shimmer 2s infinite;
+    }
+    
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    /* Elegant Stats Display */
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-16);
+      margin-bottom: var(--space-16);
+      padding: var(--space-16);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(5, 150, 105, 0.05));
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(16, 185, 129, 0.15);
+      animation: statsSlideIn 0.6s var(--ease-out-expo) 0.2s backwards;
+    }
+    
+    @keyframes statsSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .stats-row > span {
+      font-size: 0.85em;
+      font-weight: var(--font-weight-semibold);
+      color: #047857;
+      letter-spacing: var(--letter-spacing-tight);
+    }
+    
+    #liveTime {
+      font-family: 'Courier New', monospace;
+      font-size: 0.9em;
+      font-weight: var(--font-weight-bold);
+      color: #059669;
+      background: rgba(5, 150, 105, 0.1);
+      padding: var(--space-4) var(--space-12);
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(5, 150, 105, 0.2);
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.08);
+      animation: clockTick 1s ease-in-out infinite;
+    }
+    
+    @keyframes clockTick {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    
+    .response-row {
+      font-size: 0.8em;
+      color: #047857;
+      margin-bottom: var(--space-20);
+      font-weight: var(--font-weight-medium);
+      opacity: 0.9;
+      animation: statsSlideIn 0.6s var(--ease-out-expo) 0.3s backwards;
+    }
+    
+    /* Premium Heading */
+    .contact-box h1 {
+      font-size: 1.8em;
+      font-weight: var(--font-weight-black);
+      color: #0f172a;
+      margin-bottom: var(--space-32);
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: var(--line-height-tight);
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: headingReveal 0.8s var(--ease-out-expo) 0.4s backwards;
+      position: relative;
+    }
+    
+    @keyframes headingReveal {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+    }
+    
+    .contact-box h1::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #10b146, transparent);
+      border-radius: var(--radius-full);
+    }
+    
+    /* Morphing Action Buttons */
+    .contact-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-12);
+      margin-bottom: var(--space-32);
+      animation: actionsSlideIn 0.8s var(--ease-out-expo) 0.5s backwards;
+    }
+    
+    @keyframes actionsSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .act-btn {
+      position: relative;
+      border: none;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #0f172a;
+      border-radius: var(--radius-lg);
+      padding: var(--space-20) var(--space-12);
+      font-size: 0.85em;
+      font-weight: var(--font-weight-bold);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+      outline: none;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      transition: all var(--duration-normal) var(--ease-out-expo);
+      font-family: var(--font-family-base);
+      overflow: hidden;
+    }
+    
+    .act-btn i {
+      font-size: 1.8em;
+      transition: transform var(--duration-normal) var(--ease-elastic);
+    }
+    
+    .act-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #10b146, #0ea5e9);
+      opacity: 0;
+      transition: opacity var(--duration-normal);
+      z-index: -1;
+    }
+    
+    .act-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 28px rgba(16, 177, 70, 0.25);
+      border-color: rgba(16, 177, 70, 0.5);
+    }
+    
+    .act-btn:hover i {
+      transform: scale(1.15) rotate(5deg);
+    }
+    
+    .act-btn.active {
+      background: linear-gradient(135deg, #10b146, #059669);
+      color: #ffffff;
+      border-color: #10b146;
+      box-shadow: 0 8px 24px rgba(16, 177, 70, 0.35),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px) scale(1.03);
+    }
+    
+    .act-btn.active::before {
+      opacity: 1;
+    }
+    
+    .act-btn:active {
+      transform: translateY(0) scale(0.98);
+      transition-duration: var(--duration-instant);
+    }
+    
+    /* Liquid Morphing Effect */
+    .act-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.4), transparent 70%);
+      opacity: 0;
+      transform: scale(0);
+      transition: all var(--duration-slow) var(--ease-out-expo);
+    }
+    
+    .act-btn:active::after {
+      opacity: 1;
+      transform: scale(2);
+    }
+    
+    /* Morphing Transform Form */
+    .dynamic-form {
+      display: none;
+      opacity: 0;
+      animation: formMorph 0.5s var(--ease-out-expo) forwards;
+    }
+    
+    @keyframes formMorph {
+      0% {
+        opacity: 0;
+        transform: perspective(600px) rotateX(-15deg) scale(0.95);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(600px) rotateX(0deg) scale(1);
+        filter: blur(0);
+      }
+    }
+    
+    .dynamic-form.show {
+      display: block;
+    }
+    
+    .dynamic-form input,
+    .dynamic-form textarea {
+      width: 100%;
+      padding: var(--space-16) var(--space-20);
+      margin-bottom: var(--space-16);
+      border: 2px solid rgba(15, 23, 42, 0.1);
+      border-radius: var(--radius-md);
+      font-size: 0.95em;
+      font-family: var(--font-family-base);
+      font-weight: var(--font-weight-medium);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #0f172a;
+      resize: none;
+      outline: none;
+      box-shadow: var(--shadow-inset-glass), 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: all var(--duration-normal) var(--ease-smooth);
+    }
+    
+    .dynamic-form input::placeholder,
+    .dynamic-form textarea::placeholder {
+      color: #64748b;
+      opacity: 0.7;
+    }
+    
+    .dynamic-form input:focus,
+    .dynamic-form textarea:focus {
+      border-color: #10b146;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 0 4px rgba(16, 177, 70, 0.12),
+                  0 4px 16px rgba(16, 177, 70, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .dynamic-form textarea {
+      min-height: 110px;
+      line-height: 1.6;
+    }
+    
+    /* Premium Send Button */
+    .send-btn {
+      position: relative;
+      width: 100%;
+      padding: var(--space-20);
+      margin-top: var(--space-8);
+      margin-bottom: var(--space-16);
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: 1.05em;
+      font-weight: var(--font-weight-bold);
+      font-family: var(--font-family-base);
+      color: #ffffff;
+      background: linear-gradient(135deg, #10b146 0%, #059669 100%);
+      box-shadow: 0 8px 24px rgba(16, 177, 70, 0.3),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.2),
+                  inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      outline: none;
+      overflow: hidden;
+      transition: all var(--duration-normal) var(--ease-out-expo);
+    }
+    
+    .send-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform var(--duration-slow) var(--ease-smooth);
+    }
+    
+    .send-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(16, 177, 70, 0.4),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+    
+    .send-btn:hover::before {
+      transform: translateX(100%);
+    }
+    
+    .send-btn:active {
+      transform: translateY(-1px) scale(0.98);
+      box-shadow: 0 4px 16px rgba(16, 177, 70, 0.3);
+      transition-duration: var(--duration-instant);
+    }
+    
+    /* Expansive Wave Effect */
+    .send-btn::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      transition: width var(--duration-slow) var(--ease-out-expo),
+                  height var(--duration-slow) var(--ease-out-expo),
+                  opacity var(--duration-slow);
+      opacity: 0;
+    }
+    
+    .send-btn.sent::after {
+      width: 300px;
+      height: 300px;
+      opacity: 0;
+    }
+    
+    .send-btn.sent {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      animation: successPulse 0.6s var(--ease-out-expo);
+    }
+    
+    @keyframes successPulse {
+      0%, 100% { transform: translateY(-3px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.05); }
+    }
+    
+    /* Elegant Success Message */
+    .sent-msg {
+      color: #059669;
+      min-height: 24px;
+      font-size: 0.9em;
+      font-weight: var(--font-weight-semibold);
+      text-align: center;
+      animation: successFadeIn 0.5s var(--ease-out-expo) backwards;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+    }
+    
+    @keyframes successFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    
+    .sent-msg:not(:empty)::before {
+      content: '✓';
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, #10b146, #059669);
+      color: white;
+      border-radius: 50%;
+      font-size: 0.75em;
+      font-weight: var(--font-weight-bold);
+      animation: checkmarkPop 0.4s var(--ease-elastic) 0.2s backwards;
+    }
+    
+    @keyframes checkmarkPop {
+      0% {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+    
+    /* Responsive Excellence */
+    @media (max-width: 480px) {
+      main {
+        padding: var(--space-24) var(--space-12);
+        /* Permet le défilement si le contenu est trop grand */
+        min-height: auto; 
+        padding-top: var(--space-24);
+        padding-bottom: var(--space-24);
+        align-items: flex-start; /* Aligne en haut sur mobile */
+      }
+      
+      .contact-box {
+        padding: var(--space-32) var(--space-24);
+        border-radius: var(--radius-xl);
+        /* S'assure que la boîte ne dépasse pas */
+        width: 100%;
+      }
+      
+      .contact-box h1 {
+        font-size: 1.5em;
+      }
+      
+      .contact-actions {
+        grid-template-columns: 1fr;
+        gap: var(--space-12);
+      }
+      
+      .act-btn {
+        flex-direction: row;
+        padding: var(--space-16);
+        justify-content: flex-start; /* Aligne le texte à gauche */
+      }
+      
+      .act-btn i {
+        font-size: 1.5em;
+        width: 30px; /* Donne une largeur fixe à l'icône */
+        text-align: center;
+      }
+      
+      .stats-row {
+        flex-direction: column;
+        gap: var(--space-8);
+        text-align: center;
+        align-items: center; /* Centre les éléments */
+      }
+    }
+
+  /* Tous les styles du footer (.footer-greenblack, .footer-container, etc.) ont été supprimés */
   
-  
-  <link rel="stylesheet" href="../css/contact.css">
-  <script src="../js/contact.js" defer></script>
+  </style>
 </head>
 <body>
   <!-- Navbar (added) -->
-  <nav class="nav">
-    <div class="nav__bar">
-      <a href="../accueil.html" class="brand">
-        <div class="brand__logo-wrap">
-          <img src="../images/logo principal.png" alt="" class="brand__logo">
-        </div>
-        <span class="brand__name">ALLIANCE SYNERGIE SANTÉ</span>
-      </a>
-
-      <ul class="nav__menu">
-        <li class="nav__item">
-          <button class="nav__btn" aria-expanded="false">
-            <span>Entreprise</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="dropdown">
-            <a href="../pages/mot-president.html">
-              <span class="dropdown-icon">👤</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Mot du président</div>
-                <div class="dropdown-desc">Notre vision et engagement</div>
-              </div>
-            </a>
-            <a href="../pages/historique.html">
-              <span class="dropdown-icon">🕘</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Historique</div>
-                <div class="dropdown-desc">Notre parcours</div>
-              </div>
-            </a>
-            <a href="../pages/organigramme.html">
-              <span class="dropdown-icon">🗂️</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Organigramme</div>
-                <div class="dropdown-desc">Structure organisationnelle</div>
-              </div>
-            </a>
-            <a href="../pages/chaine-de-valeurs.html">
-              <span class="dropdown-icon">🔗</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Chaîne de valeurs</div>
-                <div class="dropdown-desc">Notre écosystème</div>
-              </div>
-            </a>
-          </div>
-        </li>
-
-        <li class="nav__item">
-          <button class="nav__btn" aria-expanded="false">
-            <span>Stratégie</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="dropdown">
-            <a href="../pages/vision-afrique.html">
-              <span class="dropdown-icon">🌍</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Vision pour l'Afrique</div>
-                <div class="dropdown-desc">Notre stratégie</div>
-              </div>
-            </a>
-          </div>
-        </li>
-
-        <li class="nav__item">
-          <button class="nav__btn" aria-expanded="false">
-            <span>Gammes</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="dropdown">
-            <a href="../pages/marque-propre-A2S.html">
-              <span class="dropdown-icon">⭐</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Marque propre A2S</div>
-                <div class="dropdown-desc">Nos créations</div>
-              </div>
-            </a>
-            <a href="../pages/marque-partenaire.html">
-              <span class="dropdown-icon">🤝</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Marques partenaires</div>
-                <div class="dropdown-desc">Nos partenaires</div>
-              </div>
-            </a>
-          </div>
-        </li>
-
-        <!-- Partenariats (avant Médias) -->
-        <li class="nav__item">
-          <button class="nav__btn" aria-expanded="false">
-            <span>Partenariats</span>
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="dropdown">
-            <a href="../pages/ambassadeur.html">
-              <span class="dropdown-icon">🏅</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Ambassadeur</div>
-                <div class="dropdown-desc">Rejoindre le programme</div>
-              </div>
-            </a>
-            <a href="../pages/espace-pro.html">
-              <span class="dropdown-icon">🧩</span>
-              <div class="dropdown-content">
-                <div class="dropdown-title">Espace Pro</div>
-                <div class="dropdown-desc">Ressources partenaires</div>
-              </div>
-            </a>
-          </div>
-        </li>
-
-        <li class="nav__item">
-          <a href="../pages/mediatheque.html" class="nav__link">Médiathèque</a>
-        </li>
-
-        <li class="nav__item">
-          <a href="../pages/carrieres.html" class="nav__link">Carrières</a>
-        </li>
-
-        <li class="nav__item">
-          <a href="../pages/contact.html" class="nav__link nav__link--cta">Contact</a>
-        </li>
-      </ul>
-
-      <div class="nav__tools">
-        
-        <button id="burger" class="burger" aria-label="Menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </nav>
+  <!-- TOUT LE HTML DE LA NAVBAR A ÉTÉ SUPPRIMÉ -->
 
   <!-- Mobile Panel -->
-  <div id="panel" class="panel" hidden>
-    <div>
-      <div class="panel__section" aria-expanded="false">
-        <button class="panel__trigger">
-          <span>Entreprise</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="panel__content">
-          <a href="../pages/mot-president.html"><span class="dropdown-icon">👤</span><div class="dropdown-content"><div class="dropdown-title">Mot du président</div><div class="dropdown-desc">Notre vision et engagement</div></div></a>
-          <a href="../pages/historique.html"><span class="dropdown-icon">🕘</span><div class="dropdown-content"><div class="dropdown-title">Historique</div><div class="dropdown-desc">Notre parcours</div></div></a>
-          <a href="../pages/organigrame.html"><span class="dropdown-icon">🗂️</span><div class="dropdown-content"><div class="dropdown-title">Organigramme</div><div class="dropdown-desc">Structure organisationnelle</div></div></a>
-          <a href="../pages/chaine-de-valeurs.html"><span class="dropdown-icon">🔗</span><div class="dropdown-content"><div class="dropdown-title">Chaîne de valeurs</div><div class="dropdown-desc">Notre écosystème</div></div></a>
-        </div>
-      </div>
+  <!-- TOUT LE HTML DU PANNEAU MOBILE A ÉTÉ SUPPRIMÉ -->
 
-      <div class="panel__section" aria-expanded="false">
-        <button class="panel__trigger">
-          <span>Stratégie</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="panel__content">
-          <a href="../pages/vision-afrique.html"><span class="dropdown-icon">🌍</span><div class="dropdown-content"><div class="dropdown-title">Vision pour l'Afrique</div><div class="dropdown-desc">Notre stratégie</div></div></a>
-        </div>
-      </div>
-
-      <div class="panel__section" aria-expanded="false">
-        <button class="panel__trigger">
-          <span>Gammes</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="panel__content">
-          <a href="../pages/marque-propre-A2S.html"><span class="dropdown-icon">⭐</span><div class="dropdown-content"><div class="dropdown-title">Marque propre A2S</div><div class="dropdown-desc">Nos créations</div></div></a>
-          <a href="../pages/marque-partenaire.html"><span class="dropdown-icon">🤝</span><div class="dropdown-content"><div class="dropdown-title">Marques partenaires</div><div class="dropdown-desc">Nos partenaires</div></div></a>
-        </div>
-      </div>
-
-      <!-- Section Partenariats AVANT Médias -->
-      <div class="panel__section" aria-expanded="false">
-        <button class="panel__trigger">
-          <span>Partenariats</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
-        </button>
-        <div class="panel__content">
-          <a href="../pages/ambassadeur.html">
-            <span class="dropdown-icon">🏅</span>
-            <div class="dropdown-content">
-              <div class="dropdown-title">Ambassadeur</div>
-              <div class="dropdown-desc">Rejoindre le programme</div>
-            </div>
-          </a>
-          <a href="../pages/espace-pro.html">
-            <span class="dropdown-icon">🧩</span>
-            <div class="dropdown-content">
-              <div class="dropdown-title">Espace Pro</div>
-              <div class="dropdown-desc">Ressources partenaires</div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <a href="../pages/mediatheque.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;">
-        <span>Médiathèque</span>
-      </a>
-
-      <a href="../pages/carrieres.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;">
-        <span>Carrières</span>
-      </a>
-
-      <a href="../pages/contact.html" class="panel__section" style="display:flex;align-items:center;padding:14px;text-decoration:none;color:inherit;font-weight:800;background:var(--color-primary);color:white;border-color:var(--color-primary);">
-        <span>Contact</span>
-      </a>
-    </div>
-  </div>
   <main>
+    <!-- Le contenu principal est conservé intact -->
     <div class="contact-ambient">
       <div class="flex-center">
         <div class="contact-box" id="contactBox">
@@ -264,79 +902,155 @@
   </main>
 
   <!-- ===== Footer sophistiqué vert/noir ===== -->
-  <footer class="footer-greenblack" role="contentinfo">
-    <!-- Sprite SVG (icônes réelles) -->
-    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
-      <defs>
-        <!-- LinkedIn -->
-        <symbol id="i-linkedin" viewBox="0 0 24 24">
-          <path d="M20.45 20.45h-3.56v-5.6c0-1.34-.02-3.07-1.87-3.07-1.88 0-2.17 1.47-2.17 2.98v5.69H9.29V9.75h3.41v1.46h.05c.48-.9 1.66-1.85 3.41-1.85 3.65 0 4.33 2.4 4.33 5.52v5.57zM6.16 8.29a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM4.38 20.45h3.56V9.75H4.38v10.7zM22.23 0H1.77C.79 0 0 .79 0 1.77v20.46C0 23.21.79 24 1.77 24h20.46C23.21 24 24 23.21 24 22.23V1.77C24 .79 23.407 0 22.675 0z"/>
-        </symbol>
-        <!-- Facebook -->
-        <symbol id="i-facebook" viewBox="0 0 24 24">
-          <path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.35C0 23.407.593 24 1.325 24H12.82v-9.294H9.692V11.01h3.127V8.414c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.794.716-1.794 1.764v2.313h3.587l-.467 3.696h-3.12V24h6.116C23.407 24 24 23.407 24 22.675V1.325C24 .593 23.407 0 22.675 0z"/>
-        </symbol>
-        <!-- Instagram -->
-        <symbol id="i-instagram" viewBox="0 0 24 24">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.056 1.97.24 2.427.401a4.9 4.9 0 0 1 1.77 1.153 4.9 4.9 0 0 1 1.153 1.77c.161.457.345 1.257.401 2.427.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.056 1.17-.24 1.97-.401 2.427a4.9 4.9 0 0 1-1.153 1.77 4.9 4.9 0 0 1-1.77 1.153c-.457.161-1.257.345-2.427.401-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.17-.056-1.97-.24-2.427-.401a4.9 4.9 0 0 1-1.77-1.153 4.9 4.9 0  0 1-1.153-1.77c-.161-.457-.345-1.257-.401-2.427C2.175 15.584 2.163 15.204 2.163 12s.012-3.584.07-4.85c.056-1.17.24-1.97.401-2.427a4.9 4.9 0 0 1 1.153-1.77A4.9 4.9 0 0 1 5.557 1.73c.457-.161 1.257-.345 2.427-.401C9.25 1.27 9.63 1.163 12 1.163zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm7.2-1.443a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/>
-        </symbol>
-        <!-- YouTube -->
-        <symbol id="i-youtube" viewBox="0 0 24 24">
-          <path d="M23.5 6.2a3.06 3.06 0 0 0-2.16-2.16C19.48 3.5 12 3.5 12 3.5s-7.48 0-9.34.54A3.06 3.06 0  0 0 .5 6.2 32.6 32.6 0 0 0 0 12a32.6 32.6 0 0 0 .5 5.8 3.06 3.06 0 0 0 2.16 2.16C4.52 20.5 12 20.5 12 20.5s7.48 0 9.34-.54a3.06 3.06 0 0 0 2.16-2.16A32.6 32.6 0 0 0 24 12a32.6 32.6 0 0 0-.5-5.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>
-        </symbol>
-        <!-- X -->
-        <symbol id="i-x" viewBox="0 0 24 24">
-          <path d="M18.244 2H21l-6.5 7.43L22.5 22h-6.9l-4.8-6.26L4.4 22H2l7-8L1.8 2h7l4.2 5.54L18.244 2zM17 20h2.1L8.1 4H6z"/>
-        </symbol>
-        <!-- TikTok -->
-        <symbol id="i-tiktok" viewBox="0 0 24 24">
-          <path d="M14.5 3.1v6.4a4.9 4.9 0 1 1-4 4.8V12a2.7 2.7 0 1 0 2.7 2.7V3.1h1.3z"/>
-          <path d="M15.2 3.3a6.9 6.9 0 0 0 5.2 2.1v2.3a8.9 8.9 0 0 1-5.2-1.8V3.3z"/>
-        </symbol>
-      </defs>
-    </svg>
-
-    <div class="footer-container">
-      <!-- Haut : logo + nom + navigation -->
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="../images/logo principal.png" alt="ALLIANCE SYNERGIE SANTÉ" class="brand-logo">
-          <span class="brand-name">ALLIANCE SYNERGIE SANTÉ</span>
-        </div>
-        <nav class="footer-links" aria-label="Liens du site">
-          <a href="../accueil.html">Accueil</a>
-          <a href="../pages/chaine-de-valeurs.html">Chaîne de valeurs</a>
-          <a href="../pages/marque-propre-A2S.html">Marques propre A2S</a>
-          <a href="../pages/marque-partenaire.html">Marques partenaires</a>
-          <a href="../pages/mediatheque.html">Médiathèque</a>
-          <a href="../pages/ambassadeur.html">Influenceurs</a>
-          <a href="../pages/espace-pro.html">Espace Pro</a>
-          <a href="../pages/carrieres.html">Carrières</a>
-          <a href="../pages/contact.html">Contact</a>
-        </nav>
-      </div>
-      <!-- Bas : Réseaux + Copyright -->
-      <div class="footer-bottom">
-        <nav class="social" aria-label="Réseaux sociaux">
-          <a href="https://www.linkedin.com/company/a2smaroc" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
-          <a href="https://www.facebook.com/alliancesynergiesanteofficiel" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
-          <a href="https://www.instagram.com/a2s.maroc.officiel" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
-          <a href="https://www.youtube.com/c/AllianceSynergieSant%C3%A9" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
-          <a href="https://x.com/A2sSante" aria-label="X (Twitter)"><svg><use href="#i-x"/></svg></a>
-          <a href="https://www.tiktok.com/@a2s.officiel" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>
-        </nav>
-        <small>© <span id="year"></span> ALLIANCE SYNERGIE SANTÉ — Tous droits réservés.</small>
-      </div>
-    </div>
-  </footer>
-
+  <!-- TOUT LE HTML DU FOOTER A ÉTÉ SUPPRIMÉ -->
   
+  <script>
+    // ================================================
+// JavaScript pour CONTACT
+// ================================================
 
-  
+/* (function(){ ... #year ... })(); -- Supprimé (lié au footer) */
 
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+// Customizable Variables (Conservé)
+    const waNumber = "212668173690";
+    const mailTo = "mourad.laaouina@gmail.com";
+    const tgUser = "Mrlaa12";
+    let clientsServis = 124;
+
+    // Dynamic Welcome Message Based on Time (Conservé)
+    function bienvenue() {
+      const h = new Date().getHours();
+      let result = "👋 ";
+      if (h < 12) result += "Bonjour !";
+      else if (h < 18) result += "Bon après-midi !";
+      else result += "Bonsoir !";
+      document.getElementById('welcomeBubble').textContent = result + " Choisissez comment nous écrire.";
+    }
+    bienvenue();
+
+    // Live Clock and Response Time Update (Conservé)
+    function updateTime() {
+      const now = new Date();
+      const hh = now.getHours().toString().padStart(2, '0');
+      const mm = now.getMinutes().toString().padStart(2, '0');
+      document.getElementById('liveTime').textContent = `${hh}:${mm}`;
+      document.getElementById('responseTime').textContent = "Dernière réponse en moins de " + (Math.floor(Math.random() * 4) + 2) + " min";
+    }
+    updateTime();
+    setInterval(updateTime, 15000);
+
+    // Dynamic Client Stats Update (Conservé)
+    function updateStats() {
+      let target = clientsServis + Math.floor(Math.random() * 7);
+      let el = document.getElementById('clientsCount');
+      let count = clientsServis;
+      const intv = setInterval(() => {
+        if (count < target) {
+          count++;
+          el.textContent = '+ ' + count + ' clients servis cette semaine';
+        } else {
+          clearInterval(intv);
+        }
+      }, 45);
+    }
+    updateStats();
+    setInterval(updateStats, 21000);
+
+    // Mode Selection and Form Switching (Conservé)
+    const btns = {
+      wa: document.getElementById('wa-btn'),
+      mail: document.getElementById('mail-btn'),
+      tg: document.getElementById('tg-btn')
+    };
+    const forms = {
+      wa: document.getElementById('wa-form'),
+      mail: document.getElementById('mail-form'),
+      tg: document.getElementById('tg-form')
+    };
+
+    function showForm(mode) {
+      Object.values(btns).forEach(b => b.classList.remove('active'));
+      Object.values(forms).forEach(f => f.classList.remove('show'));
+      btns[mode].classList.add('active');
+      forms[mode].classList.add('show');
+      const bgMode = (mode === 'mail') ? 'email' : mode;
+      document.body.setAttribute('data-mode', bgMode);
+    }
+
+    // Initialize Visual State (Conservé)
+    document.body.setAttribute('data-mode', 'wa');
+    btns.wa.onclick = () => showForm('wa');
+    btns.mail.onclick = () => showForm('mail');
+    btns.tg.onclick = () => showForm('tg');
+
+    // Confetti Effect on Send (Conservé)
+    function fireConfetti() {
+      confetti({
+        particleCount: 48,
+        spread: 60,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function sentEffect(btn) {
+      btn.classList.add('sent');
+      setTimeout(() => {
+        btn.classList.remove('sent');
+      }, 520);
+    }
+
+    // Form Submissions (Conservé)
+    forms.wa.onsubmit = function(e) {
+      e.preventDefault();
+      const nom = document.getElementById('wa-name').value.trim();
+      const msg = document.getElementById('wa-msg').value.trim();
+      if (!msg) return;
+      const final = encodeURIComponent((nom ? ("Je m'appelle " + nom + ". ") : "") + msg);
+      window.open("https://wa.me/" + waNumber + "?text=" + final, "_blank");
+      sentEffect(forms.wa.querySelector(".send-btn"));
+      fireConfetti();
+      document.getElementById('wa-ok').textContent = "Merci, votre message est parti ! ✓";
+      setTimeout(() => {
+        document.getElementById('wa-ok').textContent = "";
+      }, 1800);
+      forms.wa.reset();
+    };
+
+    forms.mail.onsubmit = function(e) {
+      e.preventDefault();
+      const nom = document.getElementById('mail-name').value.trim();
+      const msg = document.getElementById('mail-msg').value.trim();
+      if (!msg) return;
+      const subject = encodeURIComponent("Contact ultra dynamique");
+      const body = encodeURIComponent((nom ? ("Je m'appelle " + nom + ". ") : "") + msg);
+      window.open("mailto:" + mailTo + "?subject=" + subject + "&body=" + body, "_blank");
+      sentEffect(forms.mail.querySelector(".send-btn"));
+      fireConfetti();
+      document.getElementById('mail-ok').textContent = "Merci, votre message est parti ! ✓";
+      setTimeout(() => {
+        document.getElementById('mail-ok').textContent = "";
+      }, 1800);
+      forms.mail.reset();
+    };
+
+    forms.tg.onsubmit = function(e) {
+      e.preventDefault();
+      const nom = document.getElementById('tg-name').value.trim();
+      const msg = document.getElementById('tg-msg').value.trim();
+      if (!msg) return;
+      window.open("https://t.me/" + tgUser, "_blank");
+      sentEffect(forms.tg.querySelector(".send-btn"));
+      fireConfetti();
+      document.getElementById('tg-ok').textContent = "Ouverture du chat Telegram ! ✓";
+      setTimeout(() => {
+        document.getElementById('tg-ok').textContent = "";
+      }, 1800);
+      forms.tg.reset();
+    };
+  </script>
+  <script>
+    
+  </script>
   
 </body>
-<!-- Navbar scripts (added) -->
-
 </html>
