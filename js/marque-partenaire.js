@@ -1,8 +1,4 @@
-// ================================================
-// JavaScript pour MARQUE-PARTENAIRE
-// ================================================
-
-// Product data
+    // Product data
     const gammes = [
       {
         name: 'BABÉ',
@@ -60,8 +56,6 @@
       }
     ];
 
-    const slidesEl = document.getElementById('slides');
-
     // Instagram icon SVG
     const instagramIcon = `<svg viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>`;
 
@@ -77,7 +71,7 @@
       return `
         <article class="brand-card" data-country="${filterClass}">
           <div class="card-logo-area">
-            <img class="card-logo" src="${logo}" alt="${g.name}" style="height:${h}px">
+            <img class="card-logo" src="${logo}" alt="${g.name}" style="height:${h}px" loading="lazy">
           </div>
           <div class="card-content">
             <div class="card-header">
@@ -98,7 +92,7 @@
       `;
     }
 
-    // Render all cards
+    // Render cards
     const gridEl = document.getElementById('brandGrid');
     let currentFilter = 'all';
 
@@ -110,9 +104,9 @@
             if (currentFilter === 'espagne') return g.country === 'Espagne';
             return true;
           });
-      
+
       gridEl.innerHTML = filtered.map(cardTemplate).join('');
-      
+
       // Stagger animation
       const cards = gridEl.querySelectorAll('.brand-card');
       cards.forEach((card, i) => {
@@ -133,87 +127,3 @@
 
     // Initialize
     render();
-
-    // Theme disabled: enforce light mode only
-    (function() {
-      const root = document.documentElement;
-      function setTheme(mode) { root.setAttribute('data-theme', 'light'); }
-      setTheme('light');
-    })();
-
-(function(){
-      const el = document.getElementById('year');
-      if (el) el.textContent = new Date().getFullYear();
-    })();
-
-// Theme controlled globally via js/theme.js
-
-  // Navigation dropdown functionality
-  (function() {
-    const items = document.querySelectorAll('.nav__item');
-    items.forEach((li) => {
-      const btn = li.querySelector('button.nav__btn');
-      const drop = li.querySelector('.dropdown');
-      if (!btn || !drop) return;
-
-      let closeTO;
-      const open = () => { li.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-expanded', 'true'); };
-      const close = () => { li.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-expanded', 'false'); };
-
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        (li.getAttribute('aria-expanded') === 'true') ? close() : open();
-      });
-      li.addEventListener('mouseenter', open);
-      li.addEventListener('mouseleave', () => { closeTO = setTimeout(close, 80); });
-      drop.addEventListener('mouseenter', () => clearTimeout(closeTO));
-      document.addEventListener('click', (e) => { if (!li.contains(e.target)) close(); });
-      btn.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-    });
-  })();
-
-  // Mobile panel functionality
-  (function() {
-    const burger = document.getElementById('burger');
-    const panel = document.getElementById('panel');
-    const sections = panel?.querySelectorAll('.panel__section');
-
-    function setOpen(open) {
-      if (!panel) return;
-      panel.hidden = !open;
-      panel.classList.toggle('panel--open', open);
-      burger?.setAttribute('aria-expanded', String(open));
-      document.body.style.overflow = open ? 'hidden' : '';
-    }
-
-    burger?.addEventListener('click', () => setOpen(!(panel?.classList.contains('panel--open'))));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && panel?.classList.contains('panel--open')) setOpen(false); });
-    panel?.addEventListener('click', (e) => { if (e.target === panel) setOpen(false); });
-
-    sections?.forEach(sec => {
-      const trigger = sec.querySelector('.panel__trigger');
-      trigger?.addEventListener('click', () => {
-        const open = sec.getAttribute('aria-expanded') === 'true';
-        sec.setAttribute('aria-expanded', String(!open));
-      });
-    });
-
-    panel?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
-  })();
-
-  // Update nav height CSS variable
-  (function() {
-    const upd = () => {
-      const nav = document.querySelector('.nav');
-      const h = nav ? nav.offsetHeight : 72;
-      document.documentElement.style.setProperty('--nav-h', h + 'px');
-    };
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', upd, { once: true });
-    } else {
-      upd();
-    }
-    window.addEventListener('resize', upd, { passive: true });
-    window.addEventListener('load', upd);
-  })();
-

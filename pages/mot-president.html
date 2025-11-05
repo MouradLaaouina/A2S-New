@@ -16,8 +16,8 @@
 
   <link rel="stylesheet" href="../css/mot-president.css" />
   <script src="../js/mot-president.js" defer></script>
-  <script src="../js/navbar.js" defer></script>
-  <link rel="stylesheet" href="../css/navbar.css">
+     <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
   <style>
         /* Style de base pour votre contenu */
     body {
@@ -26,6 +26,11 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       /* IMPORTANT : Ajouter padding-top pour compenser la navbar fixe */
       padding-top: 80px;
+      /* Le footer reste en bas */
+    .footer-greenblack {
+      flex-shrink: 0;
+      margin-top: auto;
+    }
     }
   </style>
 </head>
@@ -35,7 +40,7 @@
     <div class="nav-container">
       <a href="../home/accueil.html" class="logo-section">
         
-        <img src="../images/A2S Logo 2.png" alt="Logo Alliance Synergie Santé" class="logo-img">
+        <img src="../images/logo_a2s-blan.png" alt="Logo Alliance Synergie Santé" class="logo-img">
         
         <span class="logo-text">ALLIANCE SYNERGIE SANTÉ</span>
       </a>
@@ -150,6 +155,65 @@
       </article>
     </div>
   </main>
+      </section>
+    <footer class="footer-greenblack" role="contentinfo">
+  <!-- SUPPRIMÉ: Le sprite SVG a été remplacé par des icônes réelles -->
 
+  <div class="footer-container">
+    <!-- Section supérieure : Logo + Navigation -->
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-wrapper">
+          <!-- Logo image -->
+          <img src="../images/A2S Logo (4) 2.png" alt="A2S - Alliance Synergie Santé" class="footer-logo-img">
+        </div>
+        <span class="brand-name">ALLIANCE SYNERGIE SANTÉ</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Liens du site">
+        <a href="../home/accueil.html">Accueil</a>
+        <a href="../pages/chaine-de-valeurs.html">Chaîne de valeurs</a>
+        <a href="../pages/marque-propre-A2S.html">Marque propre A2S</a>
+        <a href="../pages/marque-partenaire.html">Marques partenaires</a>
+        <a href="../pages/mediatheque.html">Médiathèque</a>
+        <a href="../pages/ambassadeur.html">Ambassadeur</a>
+        <a href="../pages/espace-pro.html">Espace Pro</a>
+        <a href="../pages/carrieres.html">Carrières</a>
+        <a href="../pages/contact.html">Contact</a>
+      </nav>
+    </div>
+
+    <!-- Section inférieure : Réseaux sociaux + Copyright -->
+    <div class="footer-bottom">
+      <!-- RÉSEAUX SOCIAUX AVEC ICÔNES RÉELLES -->
+      <nav class="social" aria-label="Réseaux sociaux">
+        <a href="https://www.linkedin.com/company/a2smaroc" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <img src="../images/icones-media-a2s/Linkedin.png" alt="LinkedIn" class="social-icon">
+        </a>
+        <a href="https://www.facebook.com/alliancesynergiesanteofficiel" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <img src="../images/icones-media-a2s/Facebook.png" alt="Facebook" class="social-icon">
+        </a>
+        <a href="https://www.instagram.com/a2s.maroc.officiel" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <img src="../images/icones-media-a2s/instagram.png" alt="Instagram" class="social-icon">
+        </a>
+        <a href="https://www.youtube.com/c/AllianceSynergieSant%C3%A9" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <img src="../images/icones-media-a2s/Youtube.png" alt="YouTube" class="social-icon">
+        </a>
+        <a href="https://x.com/A2sSante" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+          <img src="../images/icones-media-a2s/Twitter.png" alt="X (Twitter)" class="social-icon">
+        </a>
+        <a href="https://www.tiktok.com/@a2s.officiel" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <img src="../images/icones-media-a2s/tiktok.png" alt="TikTok" class="social-icon">
+        </a>
+      </nav>
+
+      <small class="copyright">
+        © <span id="footer-year"></span> ALLIANCE SYNERGIE SANTÉ — Tous droits réservés.
+      </small>
+    </div>
+  </div>
+</footer>
+    <script src="../js/navbar.js"></script>
+    <script src="../js/footer.js"></script>
 </body>
 </html>

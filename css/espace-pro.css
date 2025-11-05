@@ -61,6 +61,14 @@
             color: var(--primary-color);
             box-shadow: var(--shadow-lg);
         }
+        .logo img {
+  /* Définit une taille maximale, laissant 10px de "marge" blanche tout autour */
+  max-width: 60px;
+  max-height: 60px;
+  
+  /* S'assure que l'image garde ses proportions et rentre dans l'espace */
+  object-fit: contain; 
+}
 
         .header h1 {
             font-size: 32px;

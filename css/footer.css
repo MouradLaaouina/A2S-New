@@ -1,0 +1,305 @@
+/* Reset pour le footer */
+.footer-greenblack * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Container principal du footer - SIMPLIFIÉ */
+.footer-greenblack {
+  background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+  color: #ffffff;
+  padding: 1.5rem 1rem 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-top: auto;
+}
+
+/* SUPPRIMÉ: L'animation de fond a été enlevée */
+
+.footer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* Section supérieure */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0, 255, 157, 0.2);
+}
+
+/* Logo et nom de la marque */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-logo-wrapper {
+  position: relative;
+}
+
+/* Style pour l'image du logo - SIMPLIFIÉ */
+.footer-logo-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: contain;
+  box-shadow: 0 4px 15px rgba(0, 255, 157, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  /* SUPPRIMÉ: Les animations de transformation */
+}
+
+/* Nom de marque */
+.brand-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #00ff9d 0%, #00cc7a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Navigation du footer */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  flex: 2;
+  justify-content: flex-end;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  position: relative;
+  padding: 0.2rem 0;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.footer-links a::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00ff9d 0%, #00cc7a 100%);
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #00ff9d;
+}
+
+.footer-links a:hover::before {
+  width: 100%;
+}
+
+/* Section inférieure */
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1rem;
+}
+
+/* RÉSEAUX SOCIAUX AVEC ICÔNES RÉELLES */
+.social {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.social a {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: rgba(0, 255, 157, 0.1);
+  border: 2px solid rgba(0, 255, 157, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.social a:hover {
+  border-color: #00ff9d;
+  background: rgba(0, 255, 157, 0.2);
+}
+
+/* Style pour les icônes des réseaux sociaux */
+.social-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Rend les icônes blanches */
+  transition: filter 0.3s ease;
+}
+
+.social a:hover .social-icon {
+  filter: brightness(0) invert(0); /* Retourne à la couleur originale au hover */
+}
+
+/* Copyright */
+.copyright {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .footer-greenblack {
+    padding: 1rem 1rem 1rem;
+  }
+
+  .footer-top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    align-items: center;
+    min-width: auto;
+    gap: 0.5rem;
+  }
+
+  /* OPTIMISATION MOBILE : 3-4 liens par ligne selon la largeur */
+  .footer-links {
+    justify-content: center;
+    gap: 0.5rem 0.8rem;
+    flex: none;
+    width: 100%;
+  }
+
+  .footer-links a {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.5rem;
+    flex: 1 0 auto;
+    min-width: calc(25% - 0.8rem); /* Environ 4 par ligne */
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+  }
+
+  .social {
+    justify-content: center;
+    order: 2;
+  }
+
+  .copyright {
+    order: 1;
+  }
+
+  /* Ajustement logo sur mobile */
+  .footer-logo-img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .brand-name {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 600px) {
+  /* Sur écrans plus petits, passage à 3 liens par ligne */
+  .footer-links a {
+    min-width: calc(33.333% - 0.8rem); /* 3 par ligne */
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 0.8rem;
+  }
+
+  .footer-logo-img {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* SUR TRÈS PETITS ÉCRANS : 2 liens par ligne */
+  .footer-links a {
+    min-width: calc(50% - 0.8rem); /* 2 liens par ligne */
+    font-size: 0.7rem;
+    padding: 0.2rem 0.3rem;
+  }
+
+  .social a {
+    width: 32px;
+    height: 32px;
+  }
+
+  .social-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .copyright {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Sur très petits écrans, optimisation supplémentaire */
+  .footer-links {
+    gap: 0.3rem 0.5rem;
+  }
+  
+  .footer-links a {
+    min-width: calc(50% - 0.5rem);
+    font-size: 0.65rem;
+    padding: 0.15rem 0.2rem;
+  }
+  
+  .social {
+    gap: 0.3rem;
+  }
+  
+  .social a {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* Pour les écrans très larges, ajustement des liens */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer-links {
+    gap: 0.5rem 0.8rem;
+  }
+  
+  .footer-links a {
+    font-size: 0.75rem;
+  }
+}
