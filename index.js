@@ -26,7 +26,7 @@
       this.ctx.setTransform(scale,0,0,scale,0,0);
     }
     spawn(){
-      const count = Math.min(200, Math.floor(window.innerWidth/7));
+      const count = Math.min(100, Math.floor(window.innerWidth/15));
       this.particles.length=0;
       for(let i=0;i<count;i++){
         this.particles.push({
