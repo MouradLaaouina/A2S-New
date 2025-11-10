@@ -1,37 +1,35 @@
+document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.getElementById('contactForm');
+    const successMessage = document.getElementById('successMessage');
 
-    // Form submission
-    document.getElementById('contactForm').addEventListener('submit', function(e) {
-      e.preventDefault();
+    contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();
 
-      // Simulate sending
-      setTimeout(() => {
-        // Show success message
-        document.getElementById('successMessage').classList.add('show');
+        const formData = new FormData(contactForm);
+        const submitBtn = contactForm.querySelector('.form-btn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Envoi en cours...';
 
-        // Reset form
-        this.reset();
-
-        // Hide message after 5 seconds
-        setTimeout(() => {
-          document.getElementById('successMessage').classList.remove('show');
-        }, 5000);
-      }, 500);
+        fetch('../backend/handle_form.php', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message === 'Message envoyé avec succès !') {
+                contactForm.style.display = 'none';
+                successMessage.style.display = 'block';
+            } else {
+                alert(data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            alert('Une erreur est survenue. Veuillez réessayer.');
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le message';
+        });
     });
-
-    // Form validation enhancement
-    const inputs = document.querySelectorAll('.form-input, .form-textarea, .form-select');
-    inputs.forEach(input => {
-      input.addEventListener('blur', function() {
-        if (this.value.trim() === '' && this.hasAttribute('required')) {
-          this.style.borderColor = '#ef4444';
-        } else {
-          this.style.borderColor = '';
-        }
-      });
-
-      input.addEventListener('input', function() {
-        if (this.style.borderColor === 'rgb(239, 68, 68)') {
-          this.style.borderColor = '';
-        }
-      });
-    });
+});

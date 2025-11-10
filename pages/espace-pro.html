@@ -13,8 +13,8 @@
     <meta property="og:url" content="https://www.a2s.co.ma/pages/espace-pro.html">
     <meta property="og:type" content="website">
     <link rel="stylesheet" href="../css/espace-pro.css">
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/bundle.css">
+    <link rel="stylesheet" href="../css/forms.css">
     <style>
         body {
             margin: 0;
@@ -29,59 +29,6 @@
     </style>
 </head>
 <body>
-    <nav class="navbar" aria-label="Navigation principale">
-        <div class="nav-container">
-            <a href="../home/accueil.html" class="logo-section">
-                <img src="../images/logo_a2s-blan.png" alt="Logo Alliance Synergie Santé" class="logo-img">
-                <span class="logo-text">ALLIANCE SYNERGIE SANTÉ</span>
-            </a>
-            <button class="mobile-toggle" aria-label="Menu mobile">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-menu">
-                <li class="nav-item dropdown">
-                    <button class="dropdown-toggle">Entreprise</button>
-                    <ul class="dropdown-menu">
-                        <li><a href="../pages/mot-president.html">Mot du président</a></li>
-                        <li><a href="../pages/historique.html">Historique</a></li>
-                        <li><a href="../pages/organigrame.html">Organigramme</a></li>
-                        <li><a href="../pages/chaine-de-valeurs.html">Chaîne de valeurs</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <button class="dropdown-toggle">Stratégie</button>
-                    <ul class="dropdown-menu">
-                        <li><a href="../pages/vision-afrique.html">Vision pour l'Afrique</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <button class="dropdown-toggle">Gammes</button>
-                    <ul class="dropdown-menu">
-                        <li><a href="../pages/marque-propre-a2s.html">Marque propre A2S</a></li>
-                        <li><a href="../pages/marque-partenaire.html">Marques partenaires</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item dropdown">
-                    <button class="dropdown-toggle">Partenariats</button>
-                    <ul class="dropdown-menu">
-                        <li><a href="../pages/ambassadeur.html">Ambassadeur</a></li>
-                        <li><a href="../pages/espace-pro.html">Espace Pro</a></li>
-                    </ul>
-                </li>
-                <li class="nav-item">
-                    <a href="../pages/mediatheque.html" class="nav-link">Médiathèque</a>
-                </li>
-                <li class="nav-item">
-                    <a href="../pages/carrieres.html" class="nav-link">Carrières</a>
-                </li>
-                <li class="nav-item">
-                    <a href="../pages/contact.html" class="nav-link">Contact</a>
-                </li>
-            </ul>
-        </div>
-    </nav>
     <div class="container">
         <div class="header">
             <div class="logo">
@@ -93,6 +40,7 @@
         </div>
         <div class="form-container">
             <form id="partnerForm">
+                <input type="hidden" name="form_type" value="Espace Pro">
                 <input type="text" name="website_url" class="honeypot" tabindex="-1" autocomplete="off">
                 <fieldset>
                     <legend class="step-title">
@@ -101,13 +49,13 @@
                     </legend>
                     <div class="form-group">
                         <label for="raisonSociale">Raison Sociale <span class="required">*</span></label>
-                        <input type="text" id="raisonSociale" name="raison_sociale" required>
+                        <input type="text" id="raisonSociale" name="raison_sociale" class="form-input" required>
                         <div class="error-message" id="error-raisonSociale">Ce champ est obligatoire</div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="typeEtablissement">Type d'établissement <span class="required">*</span></label>
-                            <select id="typeEtablissement" name="type_etablissement" required>
+                            <select id="typeEtablissement" name="type_etablissement" class="form-select" required>
                                 <option value="">-- Sélectionnez un type --</option>
                                 <option value="Pharmacie">Pharmacie</option>
                                 <option value="Parapharmacie">Parapharmacie</option>
@@ -128,24 +76,24 @@
                                     <span class="tooltip-text">Numéro d'Identifiant Commun de l'Entreprise (15 chiffres)</span>
                                 </span>
                             </label>
-                            <input type="text" id="ice" name="ice" required maxlength="15">
+                            <input type="text" id="ice" name="ice" class="form-input" required maxlength="15">
                             <div class="error-message" id="error-ice">Le numéro ICE doit contenir 15 chiffres</div>
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="tva">N° TVA <span class="optional">(optionnel)</span></label>
-                            <input type="text" id="tva" name="tva">
+                            <input type="text" id="tva" name="tva" class="form-input">
                         </div>
                         <div class="form-group">
                             <label for="dateCreation">Date de création <span class="optional">(optionnel)</span></label>
-                            <input type="date" id="dateCreation" name="date_creation">
+                            <input type="date" id="dateCreation" name="date_creation" class="form-input">
                         </div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="nombreEmployes">Nombre d'employés</label>
-                            <select id="nombreEmployes" name="nombre_employes">
+                            <select id="nombreEmployes" name="nombre_employes" class="form-select">
                                 <option value="">-- Sélectionnez --</option>
                                 <option value="1-5 employés">1-5 employés</option>
                                 <option value="6-10 employés">6-10 employés</option>
@@ -156,17 +104,17 @@
                         </div>
                         <div class="form-group">
                             <label for="surface">Surface du point de vente (m²)</label>
-                            <input type="number" id="surface" name="surface" min="0">
+                            <input type="number" id="surface" name="surface" class="form-input" min="0">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="adresse">Adresse complète <span class="required">*</span></label>
-                        <input type="text" id="adresse" name="adresse" placeholder="Numéro, rue, ville, code postal" required>
+                        <input type="text" id="adresse" name="adresse" class="form-input" placeholder="Numéro, rue, ville, code postal" required>
                         <div class="error-message" id="error-adresse">Ce champ est obligatoire</div>
                     </div>
                     <div class="form-group">
                         <label for="siteWeb">Site web <span class="optional">(optionnel)</span></label>
-                        <input type="url" id="siteWeb" name="site_web" placeholder="https://www.exemple.com">
+                        <input type="url" id="siteWeb" name="site_web" class="form-input" placeholder="https://www.exemple.com">
                         <div class="error-message" id="error-siteWeb">Veuillez entrer une URL valide</div>
                     </div>
                 </fieldset>
@@ -178,28 +126,28 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="nomContact">Nom et Prénom du responsable <span class="required">*</span></label>
-                            <input type="text" id="nomContact" name="nom_contact" required>
+                            <input type="text" id="nomContact" name="nom_contact" class="form-input" required>
                             <div class="error-message" id="error-nomContact">Ce champ est obligatoire</div>
                         </div>
                         <div class="form-group">
                             <label for="fonction">Fonction <span class="required">*</span></label>
-                            <input type="text" id="fonction" name="fonction" placeholder="Ex: Responsable commercial" required>
+                            <input type="text" id="fonction" name="fonction" class="form-input" placeholder="Ex: Responsable commercial" required>
                             <div class="error-message" id="error-fonction">Ce champ est obligatoire</div>
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="emailContact">Email professionnel <span class="required">*</span></label>
-                        <input type="email" id="emailContact" name="email_contact" required>
+                        <input type="email" id="emailContact" name="email_contact" class="form-input" required>
                         <div class="error-message" id="error-emailContact">Veuillez entrer une adresse email valide</div>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="telFixe">Téléphone fixe <span class="optional">(optionnel)</span></label>
-                            <input type="tel" id="telFixe" name="tel_fixe" placeholder="05XXXXXXXX">
+                            <input type="tel" id="telFixe" name="tel_fixe" class="form-input" placeholder="05XXXXXXXX">
                         </div>
                         <div class="form-group">
                             <label for="telPortable">Téléphone portable <span class="required">*</span></label>
-                            <input type="tel" id="telPortable" name="tel_portable" placeholder="06XXXXXXXX ou 07XXXXXXXX" required>
+                            <input type="tel" id="telPortable" name="tel_portable" class="form-input" placeholder="06XXXXXXXX ou 07XXXXXXXX" required>
                             <div class="error-message" id="error-telPortable">Veuillez entrer un numéro de téléphone valide</div>
                         </div>
                     </div>
@@ -228,7 +176,7 @@
                     </legend>
                     <div class="form-group">
                         <label for="volumeAchat">Volume d'achat mensuel estimé <span class="required">*</span></label>
-                        <select id="volumeAchat" name="volume_achat" required>
+                        <select id="volumeAchat" name="volume_achat" class="form-select" required>
                             <option value="">-- Sélectionnez --</option>
                             <option value="Moins de 5 000 MAD/mois">Moins de 5 000 MAD/mois</option>
                             <option value="5 000 - 10 000 MAD/mois">5 000 - 10 000 MAD/mois</option>
@@ -240,7 +188,7 @@
                     </div>
                     <div class="form-group">
                         <label for="marquesActuelles">Marques actuellement distribuées <span class="optional">(optionnel)</span></label>
-                        <textarea id="marquesActuelles" name="marques_actuelles" placeholder="Ex: L'Oréal, Vichy, La Roche-Posay..."></textarea>
+                        <textarea id="marquesActuelles" name="marques_actuelles" class="form-textarea" placeholder="Ex: L'Oréal, Vichy, La Roche-Posay..."></textarea>
                     </div>
                     <div class="form-group">
                         <label>Type de clientèle principale</label>
@@ -274,21 +222,21 @@
                     <div class="form-row">
                         <div class="form-group">
                             <label for="zoneChalandise">Zone de chalandise</label>
-                            <input type="text" id="zoneChalandise" name="zone_chalandise" placeholder="Ex: Casablanca centre">
+                            <input type="text" id="zoneChalandise" name="zone_chalandise" class="form-input" placeholder="Ex: Casablanca centre">
                         </div>
                         <div class="form-group">
                             <label for="nombreReferences">Nombre de références cosmétiques</label>
-                            <input type="number" id="nombreReferences" name="nombre_references" min="0" placeholder="Ex: 150">
+                            <input type="number" id="nombreReferences" name="nombre_references" class="form-input" min="0" placeholder="Ex: 150">
                         </div>
                     </div>
                     <div class="form-group">
                         <label for="produitsDesires">Produits A2S souhaités</label>
-                        <textarea id="produitsDesires" name="produits_desires" placeholder="Ex: Crème Hydratante Intense - 50 unités, Sérum Anti-âge - 30 unités..."></textarea>
+                        <textarea id="produitsDesires" name="produits_desires" class="form-textarea" placeholder="Ex: Crème Hydratante Intense - 50 unités, Sérum Anti-âge - 30 unités..."></textarea>
                     </div>
                     <div class="form-row">
                         <div class="form-group">
                             <label for="frequenceCommande">Fréquence de commande souhaitée</label>
-                            <select id="frequenceCommande" name="frequence_commande">
+                            <select id="frequenceCommande" name="frequence_commande" class="form-select">
                                 <option value="">-- Sélectionnez --</option>
                                 <option value="Hebdomadaire">Hebdomadaire</option>
                                 <option value="Bi-mensuelle">Bi-mensuelle</option>
@@ -299,7 +247,7 @@
                         </div>
                         <div class="form-group">
                             <label for="conditionsPaiement">Conditions de paiement préférées</label>
-                            <select id="conditionsPaiement" name="conditions_paiement">
+                            <select id="conditionsPaiement" name="conditions_paiement" class="form-select">
                                 <option value="">-- Sélectionnez --</option>
                                 <option value="Comptant">Comptant</option>
                                 <option value="30 jours net">30 jours net</option>
@@ -311,11 +259,11 @@
                     </div>
                     <div class="form-group">
                         <label for="modalitesLivraison">Modalités de livraison</label>
-                        <input type="text" id="modalitesLivraison" name="modalites_livraison" placeholder="Ex: Livraison à domicile, enlèvement en magasin...">
+                        <input type="text" id="modalitesLivraison" name="modalites_livraison" class="form-input" placeholder="Ex: Livraison à domicile, enlèvement en magasin...">
                     </div>
                     <div class="form-group">
                         <label for="messageComplementaire">Message complémentaire <span class="optional">(optionnel)</span></label>
-                        <textarea id="messageComplementaire" name="message_complementaire" placeholder="Parlez-nous de votre projet, vos attentes..."></textarea>
+                        <textarea id="messageComplementaire" name="message_complementaire" class="form-textarea" placeholder="Parlez-nous de votre projet, vos attentes..."></textarea>
                     </div>
                 </fieldset>
                 <fieldset>
@@ -340,14 +288,10 @@
                     </div>
                 </fieldset>
                 <div class="button-group">
-                    <button type="submit" class="btn btn-primary" id="submitBtn">Envoyer ma demande 🚀</button>
-                </div>
-                <div class="loading" id="loadingSpinner">
-                    <div class="spinner"></div>
-                    <span>Envoi en cours...</span>
+                    <button type="submit" class="form-btn" id="submitBtn">Envoyer ma demande 🚀</button>
                 </div>
             </form>
-            <div class="success-container" id="successMessage">
+            <div class="success-message" id="successMessage">
                 <div class="success-icon">🎉</div>
                 <h2>Demande envoyée avec succès !</h2>
                 <p>Notre équipe commerciale vous contactera sous 48 heures pour discuter de votre projet de partenariat.</p>
@@ -355,56 +299,8 @@
             </div>
         </div>
     </div>
-    <footer class="footer-greenblack" role="contentinfo">
-        <div class="footer-container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <div class="footer-logo-wrapper">
-                        <img src="../images/A2S Logo (4) 2.png" alt="A2S - Alliance Synergie Santé" class="footer-logo-img">
-                    </div>
-                    <span class="brand-name">ALLIANCE SYNERGIE SANTÉ</span>
-                </div>
-                <nav class="footer-links" aria-label="Liens du site">
-                    <a href="../home/accueil.html">Accueil</a>
-                    <a href="../pages/chaine-de-valeurs.html">Chaîne de valeurs</a>
-                    <a href="../pages/marque-propre-a2s.html">Marque propre A2S</a>
-                    <a href="../pages/marque-partenaire.html">Marques partenaires</a>
-                    <a href="../pages/mediatheque.html">Médiathèque</a>
-                    <a href="../pages/ambassadeur.html">Ambassadeur</a>
-                    <a href="../pages/espace-pro.html">Espace Pro</a>
-                    <a href="../pages/carrieres.html">Carrières</a>
-                    <a href="../pages/contact.html">Contact</a>
-                </nav>
-            </div>
-            <div class="footer-bottom">
-                <nav class="social" aria-label="Réseaux sociaux">
-                    <a href="https://www.linkedin.com/company/a2smaroc" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <img src="../images/icones-media-a2s/Linkedin.png" alt="LinkedIn" class="social-icon">
-                    </a>
-                    <a href="https://www.facebook.com/alliancesynergiesanteofficiel" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                        <img src="../images/icones-media-a2s/Facebook.png" alt="Facebook" class="social-icon">
-                    </a>
-                    <a href="https://www.instagram.com/a2s.maroc.officiel" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                        <img src="../images/icones-media-a2s/instagram.png" alt="Instagram" class="social-icon">
-                    </a>
-                    <a href="https://www.youtube.com/c/AllianceSynergieSant%C3%A9" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-                        <img src="../images/icones-media-a2s/Youtube.png" alt="YouTube" class="social-icon">
-                    </a>
-                    <a href="https://x.com/A2sSante" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
-                        <img src="../images/icones-media-a2s/Twitter.png" alt="X (Twitter)" class="social-icon">
-                    </a>
-                    <a href="https://www.tiktok.com/@a2s.officiel" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-                        <img src="../images/icones-media-a2s/tiktok.png" alt="TikTok" class="social-icon">
-                    </a>
-                </nav>
-                <small class="copyright">
-                    © <span id="footer-year"></span> ALLIANCE SYNERGIE SANTÉ — Tous droits réservés.
-                </small>
-            </div>
-        </div>
-    </footer>
-    <script src="../js/navbar.js"></script>
-    <script src="../js/footer.js"></script>
     <script src="../js/espace-pro.js"></script>
+    <script src="../js/bundle.js"></script>
+    <script src="../js/components.js"></script>
 </body>
 </html>

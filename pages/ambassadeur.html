@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ambassadeur - Alliance Synergie Santé</title>
   <link rel="stylesheet" href="../css/ambassadeur.css" />
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/bundle.css">
+    <link rel="stylesheet" href="../css/forms.css">
   <style>
         /* Style de base pour votre contenu */
     body {
@@ -23,69 +23,7 @@
     }
   </style>
 <body>
-<nav class="navbar" aria-label="Navigation principale">
-    <div class="nav-container">
-      <a href="../home/accueil.html" class="logo-section">
-        
-        <img src="../images/logo_a2s-blan.png" alt="Logo Alliance Synergie Santé" class="logo-img">
-        
-        <span class="logo-text">ALLIANCE SYNERGIE SANTÉ</span>
-      </a>
 
-      <button class="mobile-toggle" aria-label="Menu mobile">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <ul class="nav-menu">
-        <li class="nav-item dropdown">
-          <button class="dropdown-toggle">Entreprise</button>
-          <ul class="dropdown-menu">
-            <li><a href="../pages/mot-president.html">Mot du président</a></li>
-            <li><a href="../pages/historique.html">Historique</a></li>
-            <li><a href="../pages/organigrame.html">Organigramme</a></li>
-            <li><a href="../pages/chaine-de-valeurs.html">Chaîne de valeurs</a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item dropdown">
-          <button class="dropdown-toggle">Stratégie</button>
-          <ul class="dropdown-menu">
-            <li><a href="../pages/vision-afrique.html">Vision pour l'Afrique</a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item dropdown">
-          <button class="dropdown-toggle">Gammes</button>
-          <ul class="dropdown-menu">
-            <li><a href="../pages/marque-propre-a2s.html">Marque propre A2S</a></li>
-            <li><a href="../pages/marque-partenaire.html">Marques partenaires</a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item dropdown">
-          <button class="dropdown-toggle">Partenariats</button>
-          <ul class="dropdown-menu">
-            <li><a href="../pages/ambassadeur.html">Ambassadeur</a></li>
-            <li><a href="../pages/espace-pro.html">Espace Pro</a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item">
-          <a href="../pages/mediatheque.html" class="nav-link">Médiathèque</a>
-        </li>
-
-        <li class="nav-item">
-          <a href="../pages/carrieres.html" class="nav-link">Carrières</a>
-        </li>
-
-        <li class="nav-item">
-          <a href="../pages/contact.html" class="nav-link">Contact</a>
-        </li>
-      </ul>
-    </div>
-  </nav>
   <!-- Hero Section -->
   <section class="hero-section">
     <div class="hero-badge">Programme Ambassadeur 2025</div>
@@ -192,25 +130,20 @@
 
   <!-- Form Section -->
   <section class="form-container">
-    <div class="form-header">
-      <h2>Postulez Maintenant</h2>
-      <p>Complétez le formulaire pour rejoindre notre programme</p>
-    </div>
-
-    <div class="progress-bar">
-      <div class="progress-fill" id="progressBar"></div>
-    </div>
+    <h2 class="form-title">Postulez Maintenant</h2>
+    <p class="form-subtitle">Complétez le formulaire pour rejoindre notre programme</p>
 
     <form id="ambassadorForm">
+      <input type="hidden" name="form_type" value="Ambassadeur">
       <div class="form-grid">
         <div class="form-group">
           <label for="nom">Nom *</label>
-          <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+          <input type="text" id="nom" name="nom" class="form-input" placeholder="Votre nom" required>
           <div class="error-message">Veuillez saisir votre nom</div>
         </div>
         <div class="form-group">
           <label for="prenom">Prénom *</label>
-          <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+          <input type="text" id="prenom" name="prenom" class="form-input" placeholder="Votre prénom" required>
           <div class="error-message">Veuillez saisir votre prénom</div>
         </div>
       </div>
@@ -218,18 +151,18 @@
       <div class="form-grid">
         <div class="form-group">
           <label for="email">Email *</label>
-          <input type="email" id="email" name="email" placeholder="votre.email@exemple.com" required>
+          <input type="email" id="email" name="email" class="form-input" placeholder="votre.email@exemple.com" required>
           <div class="error-message">Veuillez saisir un email valide</div>
         </div>
         <div class="form-group">
           <label for="telephone">Téléphone</label>
-          <input type="tel" id="telephone" name="telephone" placeholder="+212 6XX-XXXXXX">
+          <input type="tel" id="telephone" name="telephone" class="form-input" placeholder="+212 6XX-XXXXXX">
         </div>
       </div>
 
       <div class="form-group">
         <label for="ville">Ville *</label>
-        <select id="ville" name="ville" required>
+        <select id="ville" name="ville" class="form-select" required>
           <option value="">-- Sélectionnez votre ville --</option>
           <option value="casablanca">Casablanca</option>
           <option value="rabat">Rabat</option>
@@ -247,18 +180,18 @@
       <div class="form-grid">
         <div class="form-group">
           <label for="instagram">Instagram *</label>
-          <input type="text" id="instagram" name="instagram" placeholder="@votre_compte" required>
+          <input type="text" id="instagram" name="instagram" class="form-input" placeholder="@votre_compte" required>
           <div class="error-message">Veuillez saisir votre compte Instagram</div>
         </div>
         <div class="form-group">
           <label for="tiktok">TikTok</label>
-          <input type="text" id="tiktok" name="tiktok" placeholder="@votre_compte">
+          <input type="text" id="tiktok" name="tiktok" class="form-input" placeholder="@votre_compte">
         </div>
       </div>
 
       <div class="form-group">
         <label for="audience_size">Taille de votre communauté *</label>
-        <select id="audience_size" name="audience_size" required>
+        <select id="audience_size" name="audience_size" class="form-select" required>
           <option value="">-- Sélectionnez --</option>
           <option value="1k_10k">1 000 - 10 000 abonnés</option>
           <option value="10k_50k">10 000 - 50 000 abonnés</option>
@@ -271,7 +204,7 @@
 
       <div class="form-group">
         <label for="produits_preferes">Produits A2S utilisés *</label>
-        <select id="produits_preferes" name="produits_preferes" required>
+        <select id="produits_preferes" name="produits_preferes" class="form-select" required>
           <option value="">-- Sélectionnez --</option>
           <option value="soins_visage">Soins du visage</option>
           <option value="soins_corps">Soins du corps</option>
@@ -286,91 +219,28 @@
 
       <div class="form-group">
         <label for="message">Pourquoi souhaitez-vous collaborer avec A2S ? *</label>
-        <textarea id="message" name="message" placeholder="Parlez-nous de votre motivation..." required></textarea>
+        <textarea id="message" name="message" class="form-textarea" placeholder="Parlez-nous de votre motivation..." required></textarea>
         <div class="error-message">Ce champ est requis</div>
       </div>
 
       <div class="form-group">
         <label for="idees_contenu">Vos idées de contenu pour promouvoir A2S</label>
-        <textarea id="idees_contenu" name="idees_contenu" placeholder="Partagez vos idées créatives (tutoriels, avant/après, routines...)"></textarea>
+        <textarea id="idees_contenu" name="idees_contenu" class="form-textarea" placeholder="Partagez vos idées créatives (tutoriels, avant/après, routines...)"></textarea>
       </div>
 
-      <button type="submit" class="submit-btn" id="submitBtn">
+      <button type="submit" class="form-btn" id="submitBtn">
         <span>🚀 Envoyer ma candidature</span>
       </button>
     </form>
+
+    <div class="success-message" id="successMessage">
+        <h3>Candidature envoyée !</h3>
+        <p>Merci pour votre candidature ! Notre équipe l'examinera attentivement et vous répondra dans les 48 heures.</p>
+    </div>
   </section>
-
-  <!-- Success Modal -->
-  <div class="modal-overlay" id="successModal">
-    <div class="modal-content">
-      <div class="modal-icon">🎉</div>
-      <h3>Candidature envoyée !</h3>
-      <p>Merci pour votre candidature ! Notre équipe l'examinera attentivement et vous répondra dans les 48 heures.</p>
-      <button class="modal-btn" id="closeModal">Parfait !</button>
-    </div>
-  </div>
       </section>
-    <footer class="footer-greenblack" role="contentinfo">
-  <!-- SUPPRIMÉ: Le sprite SVG a été remplacé par des icônes réelles -->
-
-  <div class="footer-container">
-    <!-- Section supérieure : Logo + Navigation -->
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="footer-logo-wrapper">
-          <!-- Logo image -->
-          <img src="../images/A2S Logo (4) 2.png" alt="A2S - Alliance Synergie Santé" class="footer-logo-img">
-        </div>
-        <span class="brand-name">ALLIANCE SYNERGIE SANTÉ</span>
-      </div>
-
-      <nav class="footer-links" aria-label="Liens du site">
-        <a href="../home/accueil.html">Accueil</a>
-        <a href="../pages/chaine-de-valeurs.html">Chaîne de valeurs</a>
-        <a href="../pages/marque-propre-a2s.html">Marque propre A2S</a>
-        <a href="../pages/marque-partenaire.html">Marques partenaires</a>
-        <a href="../pages/mediatheque.html">Médiathèque</a>
-        <a href="../pages/ambassadeur.html">Ambassadeur</a>
-        <a href="../pages/espace-pro.html">Espace Pro</a>
-        <a href="../pages/carrieres.html">Carrières</a>
-        <a href="../pages/contact.html">Contact</a>
-      </nav>
-    </div>
-
-    <!-- Section inférieure : Réseaux sociaux + Copyright -->
-    <div class="footer-bottom">
-      <!-- RÉSEAUX SOCIAUX AVEC ICÔNES RÉELLES -->
-      <nav class="social" aria-label="Réseaux sociaux">
-        <a href="https://www.linkedin.com/company/a2smaroc" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-          <img src="../images/icones-media-a2s/Linkedin.png" alt="LinkedIn" class="social-icon">
-        </a>
-        <a href="https://www.facebook.com/alliancesynergiesanteofficiel" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-          <img src="../images/icones-media-a2s/Facebook.png" alt="Facebook" class="social-icon">
-        </a>
-        <a href="https://www.instagram.com/a2s.maroc.officiel" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <img src="../images/icones-media-a2s/instagram.png" alt="Instagram" class="social-icon">
-        </a>
-        <a href="https://www.youtube.com/c/AllianceSynergieSant%C3%A9" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-          <img src="../images/icones-media-a2s/Youtube.png" alt="YouTube" class="social-icon">
-        </a>
-        <a href="https://x.com/A2sSante" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
-          <img src="../images/icones-media-a2s/Twitter.png" alt="X (Twitter)" class="social-icon">
-        </a>
-        <a href="https://www.tiktok.com/@a2s.officiel" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
-          <img src="../images/icones-media-a2s/tiktok.png" alt="TikTok" class="social-icon">
-        </a>
-      </nav>
-
-      <small class="copyright">
-        © <span id="footer-year"></span> ALLIANCE SYNERGIE SANTÉ — Tous droits réservés.
-      </small>
-    </div>
-  </div>
-</footer>
     <script src="../js/ambassadeur.js"></script>
-    <script src="../js/navbar.js"></script>
-    <script src="../js/footer.js"></script>
-
+    <script src="../js/bundle.js"></script>
+    <script src="../js/components.js"></script>
 </body>
 </html>
