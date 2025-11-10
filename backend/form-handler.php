@@ -2,6 +2,16 @@
 session_start();
 header('Content-Type: application/json');
 
+// --- Connexion à la base de données ---
+try {
+    $pdo = new PDO('sqlite:' . __DIR__ . '/db/database.sqlite');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+} catch (PDOException $e) {
+    http_response_code(500);
+    echo json_encode(['status' => 'error', 'message' => 'Erreur de connexion à la base de données.']);
+    exit;
+}
+
 // --- Fonctions de sécurité ---
 
 function sanitize_string($data) {
@@ -43,6 +53,12 @@ if (!isset($_POST['csrf_token']) || !hash_equals($_SESSION['csrf_token'], $_POST
 
 // Récupérer le type de formulaire
 $form_type = isset($_POST['form_type']) ? sanitize_string($_POST['form_type']) : '';
+$data = sanitize_string($_POST);
+
+// Enlever les champs non-data
+unset($data['form_type']);
+unset($data['csrf_token']);
+unset($data['website_url']);
 
 // Inclure le fichier de configuration
 require_once 'config.php';
@@ -58,76 +74,32 @@ $email_from = '';
 switch ($form_type) {
     case 'contact':
         $subject = 'Nouveau message depuis le formulaire de contact';
-        $fields = ['nom', 'email', 'telephone', 'sujet', 'message'];
-        $data = [];
-        foreach ($fields as $field) {
-            $data[$field] = isset($_POST[$field]) ? sanitize_string($_POST[$field]) : '';
-        }
-
         if (empty($data['nom']) || !is_valid_email($data['email']) || empty($data['message'])) {
             http_response_code(400);
             echo json_encode(['status' => 'error', 'message' => 'Veuillez remplir tous les champs obligatoires.']);
             exit;
         }
-
         $email_from = $data['email'];
-        foreach ($data as $key => $value) {
-            $email_body .= ucfirst($key) . ": $value\n";
-        }
         break;
 
     case 'espace-pro':
         $subject = 'Nouvelle demande de partenariat (Espace Pro)';
-        // Tous les champs du formulaire espace-pro
-        $fields = [
-            'raison_sociale', 'type_etablissement', 'ice', 'tva', 'date_creation',
-            'nombre_employes', 'surface', 'adresse', 'site_web', 'nom_contact',
-            'fonction', 'email_contact', 'tel_fixe', 'tel_portable', 'preference_contact',
-            'volume_achat', 'marques_actuelles', 'clientele', 'zone_chalandise',
-            'nombre_references', 'produits_desires', 'frequence_commande',
-            'conditions_paiement', 'modalites_livraison', 'message_complementaire',
-            'rgpd_consent', 'newsletter_consent'
-        ];
-        $data = [];
-        foreach ($fields as $field) {
-            $data[$field] = isset($_POST[$field]) ? sanitize_string($_POST[$field]) : '';
-        }
-
         if (empty($data['raison_sociale']) || !is_valid_email($data['email_contact']) || empty($data['nom_contact'])) {
             http_response_code(400);
             echo json_encode(['status' => 'error', 'message' => 'Veuillez remplir les champs obligatoires.']);
             exit;
         }
         $email_from = $data['email_contact'];
-        foreach ($data as $key => $value) {
-            if(is_array($value)) {
-                $value = implode(', ', $value);
-            }
-            $email_body .= ucfirst(str_replace('_', ' ', $key)) . ": $value\n";
-        }
         break;
 
     case 'ambassadeur':
         $subject = 'Nouvelle candidature Ambassadeur';
-        $fields = [
-            'nom', 'prenom', 'email', 'telephone', 'ville', 'instagram', 'tiktok',
-            'audience_size', 'produits_preferes', 'message', 'idees_contenu'
-        ];
-        $data = [];
-        foreach ($fields as $field) {
-            $data[$field] = isset($_POST[$field]) ? sanitize_string($_POST[$field]) : '';
-        }
-
-        if (empty($data['nom']) || empty($data['prenom']) || !is_valid_email($data['email'])) {
+         if (empty($data['nom']) || empty($data['prenom']) || !is_valid_email($data['email'])) {
             http_response_code(400);
             echo json_encode(['status' => 'error', 'message' => 'Veuillez remplir les champs obligatoires.']);
             exit;
         }
-
         $email_from = $data['email'];
-        foreach ($data as $key => $value) {
-             $email_body .= ucfirst(str_replace('_', ' ', $key)) . ": $value\n";
-        }
         break;
 
     default:
@@ -136,8 +108,16 @@ switch ($form_type) {
         exit;
 }
 
+// Construire le corps de l'e-mail
+foreach ($data as $key => $value) {
+    if(is_array($value)) {
+        $value = implode(', ', $value);
+    }
+    $email_body .= ucfirst(str_replace('_', ' ', $key)) . ": $value\n";
+}
+
 // Construire les en-têtes de l'e-mail
-$headers = "From: webmaster@a2s.co.ma\r\n"; // Utiliser une adresse du domaine
+$headers = "From: webmaster@a2s.co.ma\r\n";
 $headers .= "Reply-To: " . sanitize_string($email_from) . "\r\n";
 $headers .= "MIME-Version: 1.0\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
@@ -145,7 +125,16 @@ $headers .= "X-Mailer: PHP/" . phpversion();
 
 // Envoyer l'e-mail
 if (mail($to_email, $subject, $email_body, $headers)) {
+    // Enregistrer la soumission dans la base de données
+    try {
+        $stmt = $pdo->prepare("INSERT INTO form_submissions (form_type, submission_data) VALUES (?, ?)");
+        $stmt->execute([$form_type, json_encode($data)]);
+    } catch (PDOException $e) {
+        // Optionnel : logger l'erreur de base de données sans bloquer l'utilisateur
+    }
+
     echo json_encode(['status' => 'success', 'message' => 'Votre message a bien été envoyé.']);
+
 } else {
     http_response_code(500);
     echo json_encode(['status' => 'error', 'message' => 'Une erreur s\'est produite lors de l\'envoi de l\'e-mail.']);

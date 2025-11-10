@@ -1,6 +1,6 @@
 # README du Projet Alliance Synergie Santé
 
-Ce document fournit une vue d'ensemble complète du projet de site web pour Alliance Synergie Santé, y compris son architecture, le fonctionnement de son back-end de formulaire, et des instructions détaillées pour les tests.
+Ce document fournit une vue d'ensemble complète du projet de site web pour Alliance Synergie Santé, y compris son architecture, le fonctionnement de son back-end de formulaire, et des instructions détaillées pour les tests et l'administration.
 
 ## 1. Détails du Projet
 
@@ -15,10 +15,12 @@ Le site comprend plusieurs pages, dont une page d'accueil, des pages d'informati
 
 Pour gérer les soumissions de formulaires de manière centralisée et sécurisée, un back-end en **PHP** a été développé. Cette technologie a été choisie pour sa large compatibilité avec les hébergeurs, notamment Hostinger.
 
-Le back-end est situé dans le répertoire `/backend` et se compose de trois fichiers principaux :
--   `form-handler.php`: Le script principal qui traite toutes les soumissions de formulaires.
+Le back-end est situé dans le répertoire `/backend` et se compose de plusieurs fichiers clés :
+-   `form-handler.php`: Le script principal qui traite toutes les soumissions de formulaires, les envoie par e-mail et les enregistre dans la base de données.
 -   `config.php`: Un fichier de configuration pour stocker des paramètres sensibles, comme l'adresse e-mail de destination.
 -   `csrf-token.php`: Un script qui génère un jeton de sécurité (CSRF) pour protéger les formulaires contre les attaques.
+-   `db/database.sqlite`: Une base de données **SQLite** qui stocke toutes les soumissions de formulaires et les utilisateurs de l'administration.
+-   `init_db.php`: Un script d'initialisation à exécuter une seule fois pour créer la base de données.
 
 ## 2. Fonctionnement du Traitement Côté Back-end (de A à Z)
 
@@ -38,13 +40,10 @@ Le processus de soumission d'un formulaire est conçu pour être sécurisé et e
     *   Les données du formulaire sont envoyées via une requête `POST` à `backend/form-handler.php` en utilisant `fetch`.
 
 4.  **Traitement par `form-handler.php`**
-    *   **Vérification de la Méthode** : Le script vérifie d'abord que la requête est bien de type `POST`. Sinon, il rejette la demande.
-    *   **Vérification du Honeypot** : Il vérifie si le champ "honeypot" a été rempli. Si c'est le cas, il s'agit probablement d'un bot, et le script s'arrête.
-    *   **Vérification du Jeton CSRF** : Le script compare le jeton envoyé par le formulaire avec celui stocké dans la session de l'utilisateur. S'ils ne correspondent pas, la requête est rejetée pour prévenir les attaques CSRF.
-    *   **Sanitisation des Données** : Toutes les données reçues sont nettoyées pour enlever les caractères potentiellement dangereux et prévenir les attaques XSS.
-    *   **Identification du Formulaire** : Le script utilise un champ caché `form_type` pour identifier quel formulaire a été soumis (contact, espace-pro, etc.).
-    *   **Formatage de l'E-mail** : En fonction du type de formulaire, le script formate les données en un e-mail lisible, avec un sujet approprié.
-    *   **Envoi de l'E-mail** : Le script utilise la fonction `mail()` de PHP pour envoyer l'e-mail à l'adresse définie dans `config.php`. Les en-têtes de l'e-mail sont configurés pour garantir une bonne délivrabilité.
+    *   **Vérification de la Sécurité** : Le script valide la méthode de la requête, le champ honeypot et le jeton CSRF.
+    *   **Sanitisation des Données** : Toutes les données reçues sont nettoyées pour prévenir les attaques XSS.
+    *   **Envoi de l'E-mail** : Le script envoie un e-mail de notification avec les données du formulaire à l'adresse configurée.
+    *   **Enregistrement en Base de Données** : Après l'envoi de l'e-mail, le script enregistre une copie de la soumission dans la base de données SQLite.
     *   **Réponse au Navigateur** : Le script renvoie une réponse au format JSON au JavaScript du navigateur pour indiquer si la soumission a réussi ou échoué.
 
 5.  **Affichage de la Réponse à l'Utilisateur**
@@ -52,45 +51,57 @@ Le processus de soumission d'un formulaire est conçu pour être sécurisé et e
     *   Si la réponse est un succès, un message de confirmation est affiché à l'utilisateur.
     *   En cas d'erreur, un message d'alerte informe l'utilisateur du problème.
 
-## 3. Guide Complet pour Tester le Projet
+## 3. Interface d'Administration
 
-### 3.1. Test en Local (pour les développeurs)
+Une interface d'administration sécurisée est disponible pour visualiser et gérer toutes les soumissions de formulaires.
 
-Pour tester le fonctionnement des formulaires en local, vous avez besoin d'un environnement de développement qui supporte PHP.
+### 3.1. Accès à l'Administration
+-   L'interface est accessible via le répertoire `/admin` (par exemple, `https://www.votresite.com/admin`).
+-   L'accès est protégé par un système de connexion. Les identifiants par défaut sont :
+    -   **Nom d'utilisateur :** `admin`
+    -   **Mot de passe :** `admin`
+-   **IMPORTANT :** Il est crucial de changer ce mot de passe par défaut.
+
+### 3.2. Fonctionnalités
+-   **Visualisation des Soumissions** : Un tableau de bord affiche toutes les soumissions avec leur date, leur type et les données soumises.
+-   **Recherche et Filtre** : Vous pouvez rechercher des soumissions par mot-clé ou filtrer par type de formulaire.
+-   **Tri** : Les colonnes du tableau peuvent être triées par ordre alphabétique ou chronologique.
+-   **Export CSV** : Une fonction permet d'exporter toutes les soumissions dans un fichier CSV pour une analyse externe.
+
+## 4. Guide Complet pour Tester le Projet
+
+### 4.1. Test en Local (pour les développeurs)
 
 **Prérequis :**
--   Installer un serveur de développement local comme XAMPP, WAMP, MAMP ou utiliser le serveur web intégré de PHP.
+-   Installer PHP et l'extension `php-sqlite3`.
 
-**Étapes avec le serveur intégré de PHP (le plus simple) :**
-1.  Ouvrez un terminal ou une invite de commande.
-2.  Naviguez jusqu'à la racine du projet.
-3.  Lancez le serveur de développement PHP avec la commande suivante :
+**Étapes d'Initialisation (à faire une seule fois) :**
+1.  Ouvrez un terminal ou une invite de commande à la racine du projet.
+2.  Exécutez le script d'initialisation de la base de données :
+    ```bash
+    php backend/init_db.php
+    ```
+    Cela créera la base de données et l'utilisateur `admin` par défaut.
+
+**Lancement du Serveur de Test :**
+1.  Dans le terminal, lancez le serveur de développement PHP :
     ```bash
     php -S localhost:8000
     ```
-4.  Ouvrez votre navigateur web et allez à l'adresse `http://localhost:8000`.
-5.  Naviguez vers une page avec un formulaire (par exemple, `http://localhost:8000/pages/contact.html`).
-6.  Remplissez le formulaire et soumettez-le.
+2.  Ouvrez votre navigateur web et allez à l'adresse `http://localhost:8000`.
+3.  Testez les formulaires et l'interface d'administration (`http://localhost:8000/admin`).
 
-**Attention :** La fonction `mail()` de PHP ne fonctionne généralement pas "telle quelle" sur un serveur de développement local sans configuration supplémentaire d'un serveur de messagerie (SMTP). Pour vérifier que le script fonctionne, vous pouvez temporairement ajouter du code dans `form-handler.php` pour écrire les données dans un fichier de log, ou utiliser un outil comme `MailHog` pour capturer les e-mails envoyés localement.
+**Attention :** La fonction `mail()` de PHP nécessite une configuration SMTP pour fonctionner en local. Pour tester, vérifiez que les données sont bien enregistrées dans la base de données via l'interface d'administration.
 
-### 3.2. Test en Production (sur Hostinger)
+### 4.2. Test en Production (sur Hostinger)
 
-Le test en production est beaucoup plus simple car le serveur est déjà configuré pour envoyer des e-mails.
+Le test en production est plus simple car le serveur est déjà configuré.
 
 **Étapes :**
-1.  **Accéder au Site** : Ouvrez votre navigateur et allez sur l'URL de votre site web hébergé sur Hostinger.
-2.  **Aller sur une Page de Formulaire** : Naviguez vers une des pages contenant un formulaire (Contact, Espace Pro, Ambassadeur).
-3.  **Remplir le Formulaire** :
-    *   Remplissez le formulaire avec des données de test. Utilisez une adresse e-mail que vous pouvez consulter pour vérifier la réception.
-    *   **Important** : Remplissez tous les champs obligatoires.
-4.  **Soumettre le Formulaire** : Cliquez sur le bouton d'envoi.
-5.  **Vérifier le Message de Succès** : Un message de confirmation devrait apparaître sur la page, indiquant que votre message a été envoyé avec succès.
-6.  **Vérifier la Réception de l'E-mail** :
-    *   Connectez-vous à la boîte de réception de l'adresse e-mail configurée dans `backend/config.php` (par défaut, `contact@a2s.co.ma`).
-    *   Vous devriez avoir reçu un nouvel e-mail avec les informations que vous avez soumises.
-    *   Vérifiez que le sujet de l'e-mail est correct et que le corps du message contient toutes les données du formulaire, bien formatées.
-
-**Que faire en cas de problème ?**
--   Si le message de succès ne s'affiche pas, il peut y avoir une erreur JavaScript. Ouvrez les outils de développement de votre navigateur (touche F12) et regardez la console pour des messages d'erreur.
--   Si le message de succès s'affiche mais que vous ne recevez pas l'e-mail, vérifiez le dossier spam/courrier indésirable. Si l'e-mail n'est toujours pas là, il peut y avoir un problème avec la configuration de la fonction `mail()` sur le serveur Hostinger, et il faudra peut-être contacter leur support.
+1.  **Initialiser la Base de Données** : Lors du premier déploiement, vous devrez exécuter le script `init_db.php` une fois. Vous pouvez le faire via un terminal SSH si vous y avez accès, ou en le visitant temporairement dans votre navigateur (`https://www.votresite.com/backend/init_db.php`). **Supprimez ou protégez ce fichier après utilisation !**
+2.  **Tester les Formulaires** : Remplissez et soumettez chaque formulaire sur le site en ligne. Vérifiez que le message de succès s'affiche.
+3.  **Tester l'Administration** :
+    *   Connectez-vous à l'interface d'administration (`/admin`).
+    *   Vérifiez que les soumissions que vous venez de faire apparaissent dans le tableau de bord.
+    *   Testez les fonctionnalités de recherche, de filtre, de tri et d'export CSV.
+4.  **Vérifier la Réception des E-mails** : Connectez-vous à la boîte de réception de l'adresse e-mail configurée et assurez-vous de recevoir les notifications pour chaque soumission.
