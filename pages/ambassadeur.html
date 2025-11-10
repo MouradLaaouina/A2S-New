@@ -201,7 +201,14 @@
       <div class="progress-fill" id="progressBar"></div>
     </div>
 
-    <form id="ambassadorForm">
+    <form id="ambassadorForm" method="POST" action="../backend/form-handler.php">
+      <input type="hidden" name="form_type" value="ambassadeur">
+      <input type="hidden" name="csrf_token" value=""> <!-- Sera rempli par JS -->
+        <div class="honeypot" style="display:none;">
+            <label for="website_url">Website</label>
+            <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+        </div>
+
       <div class="form-grid">
         <div class="form-group">
           <label for="nom">Nom *</label>

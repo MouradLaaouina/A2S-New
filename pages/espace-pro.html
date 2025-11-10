@@ -92,8 +92,14 @@
             <span class="estimated-time">⏱️ Temps estimé : ~5 minutes</span>
         </div>
         <div class="form-container">
-            <form id="partnerForm">
-                <input type="text" name="website_url" class="honeypot" tabindex="-1" autocomplete="off">
+            <form id="partnerForm" method="POST" action="../backend/form-handler.php">
+                <input type="hidden" name="form_type" value="espace-pro">
+                <input type="hidden" name="csrf_token" value=""> <!-- Sera rempli par JS -->
+                <div class="honeypot" style="display:none;">
+                    <label for="website_url">Website</label>
+                    <input type="text" id="website_url" name="website_url" tabindex="-1" autocomplete="off">
+                </div>
+
                 <fieldset>
                     <legend class="step-title">
                         <span class="step-icon">🏢</span>
