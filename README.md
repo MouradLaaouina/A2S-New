@@ -46,6 +46,44 @@ Le processus de soumission d'un formulaire est conçu pour être sécurisé et e
     *   **Enregistrement en Base de Données** : Après l'envoi de l'e-mail, le script enregistre une copie de la soumission dans la base de données SQLite.
     *   **Réponse au Navigateur** : Le script renvoie une réponse au format JSON au JavaScript du navigateur pour indiquer si la soumission a réussi ou échoué.
 
+### 2.1. Diagramme de Séquence du Traitement de Formulaire
+
+Le diagramme suivant illustre le flux de communication lors de la soumission d'un formulaire :
+
+```mermaid
+sequenceDiagram
+    participant Browser as Utilisateur (Frontend)
+    participant CSRFScript as csrf-token.php
+    participant FormHandler as form-handler.php
+    participant Database as Base de Données (SQLite)
+    participant MailServer as Serveur Mail
+
+    Note over Browser: 1. Chargement de la page du formulaire
+
+    Browser->>+CSRFScript: GET /backend/csrf-token.php
+    CSRFScript-->>-Browser: 2. Retourne le jeton CSRF
+
+    Note over Browser: 3. L'utilisateur remplit et soumet le formulaire
+
+    Browser->>+FormHandler: POST /backend/form-handler.php (avec données + jeton)
+
+    FormHandler->>FormHandler: 4. Vérifications de sécurité (CSRF, Honeypot, etc.)
+
+    Note right of FormHandler: 5. Traitement et envoi de l'email
+
+    FormHandler->>+MailServer: 6. Envoi de l'email formaté
+    MailServer-->>-FormHandler: Confirmation d'envoi
+
+    Note right of FormHandler: 7. Enregistrement en base de données
+
+    FormHandler->>+Database: 8. INSERT INTO form_submissions (...)
+    Database-->>-FormHandler: Confirmation d'insertion
+
+    FormHandler-->>-Browser: 9. Retourne une réponse JSON de succès
+
+    Note over Browser: 10. Affiche le message de succès à l'utilisateur
+```
+
 5.  **Affichage de la Réponse à l'Utilisateur**
     *   Le JavaScript reçoit la réponse JSON du back-end.
     *   Si la réponse est un succès, un message de confirmation est affiché à l'utilisateur.
